@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CEFR 10K Flashcards — คลังคำศัพท์ภาษาอังกฤษ A1 – C2</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Thai', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 3D Flashcard Flip Animation */
+    .perspective-1000 {
+      perspective: 1200px;
+    }
+    .preserve-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .preserve-3d.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+  <!-- ======================================================================= -->
+  <!-- TOP HEADER                                                              -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- App Brand -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+          10K
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-tight">
+            CEFR 10K Flashcards
+          </h1>
+          <p class="text-xs text-slate-500 font-medium">
+            คลังคำศัพท์ภาษาอังกฤษ A1 – C2
+          </p>
+        </div>
+      </div>
+
+      <!-- Goal Progress Badge & Bar -->
+      <div class="flex-1 max-w-xs sm:max-w-sm mx-2 order-3 sm:order-2 w-full sm:w-auto">
+        <div class="flex items-center justify-between text-xs mb-1">
+          <span id="headerSyncLabel" class="font-semibold text-slate-600 truncate">
+            ความคืบหน้าคลังศัพท์
+          </span>
+          <span id="headerProgressText" class="font-bold text-indigo-600 shrink-0 ml-2">
+            0 / 10,000 คำ
+          </span>
+        </div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
+          <div id="headerProgressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 2%"></div>
+        </div>
+      </div>
+
+      <!-- Two Original Header Action Buttons Only -->
+      <div class="flex items-center gap-2 order-2 sm:order-3">
+        <button onclick="openModal('aiModal')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition active:scale-95">
+          + สร้างคำศัพท์เพิ่มด้วย AI
+        </button>
+        <button onclick="openModal('ioModal')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition active:scale-95">
+          นำเข้า / ส่งออก
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- FILTER & NAVIGATION BAR                                                 -->
+  <!-- ======================================================================= -->
+  <section class="bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 space-y-3">
+      <!-- Row 1: CEFR Level Pills -->
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+        <button onclick="setLevelFilter('ALL')" id="pill-ALL" class="level-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white shrink-0 transition">
+          ทั้งหมด <span id="count-ALL" class="ml-1 opacity-80">0</span>
+        </button>
+        <button onclick="setLevelFilter('A1')" id="pill-A1" class="level-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">
+          A1 <span id="count-A1" class="ml-1 opacity-75">0</span>
+        </button>
+        <button onclick="setLevelFilter('A2')" id="pill-A2" class="level-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">
+          A2 <span id="count-A2" class="ml-1 opacity-75">0</span>
+        </button>
+        <button onclick="setLevelFilter('B1')" id="pill-B1" class="level-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">
+          B1 <span id="count-B1" class="ml-1 opacity-75">0</span>
+        </button>
+        <button onclick="setLevelFilter('B2')" id="pill-B2" class="level-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">
+          B2 <span id="count-B2" class="ml-1 opacity-75">0</span>
+        </button>
+        <button onclick="setLevelFilter('C1')" id="pill-C1" class="level-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">
+          C1 <span id="count-C1" class="ml-1 opacity-75">0</span>
+        </button>
+        <button onclick="setLevelFilter('C2')" id="pill-C2" class="level-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">
+          C2 <span id="count-C2" class="ml-1 opacity-75">0</span>
+        </button>
+      </div>
+
+      <!-- Row 2: Status Filter, Search Input, and 3 Mode Switcher Tabs -->
+      <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 flex-1">
+          <select id="statusFilter" onchange="onFilterChanged()" class="px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="ALL">สถานะ: ทั้งหมด</option>
+            <option value="new">คำใหม่</option>
+            <option value="learning">กำลังเรียน</option>
+            <option value="mastered">จำได้แล้ว</option>
+          </select>
+
+          <div class="relative flex-1 max-w-md">
+            <input
+              type="text"
+              id="searchInput"
+              oninput="onFilterChanged()"
+              placeholder="ค้นหาคำศัพท์ หรือ คำแปล..."
+              class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- 3 Mode Switcher Tabs Only -->
+        <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200 shrink-0">
+          <button onclick="switchMode('flashcards')" id="tab-flashcards" class="mode-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-indigo-600 shadow-sm transition">
+            แฟลชการ์ด
+          </button>
+          <button onclick="switchMode('quiz')" id="tab-quiz" class="mode-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+            แบบทดสอบ
+          </button>
+          <button onclick="switchMode('browser')" id="tab-browser" class="mode-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+            คลังคำศัพท์
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- MAIN CONTENT AREA                                                       -->
+  <!-- ======================================================================= -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+    <!-- ===================================================================== -->
+    <!-- MODE 1: FLASHCARDS (3D FLIP CARD + SPACED REPETITION)                 -->
+    <!-- ===================================================================== -->
+    <div id="view-flashcards" class="max-w-2xl mx-auto space-y-5">
+      <!-- Deck Controls -->
+      <div class="flex items-center justify-between">
+        <div class="text-xs sm:text-sm font-semibold text-slate-600">
+          <span id="fcDeckCounter">การ์ดที่ 0 / 0</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="prevCard()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition">
+            ← ก่อนหน้า
+          </button>
+          <button onclick="shuffleDeck()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition">
+            สุ่มลำดับ
+          </button>
+          <button onclick="nextCard()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition">
+            ถัดไป →
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty Deck State -->
+      <div id="fcEmptyState" class="hidden bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-3 shadow-sm">
+        <p class="text-base font-bold text-slate-700">ไม่พบคำศัพท์ในตัวกรองปัจจุบัน</p>
+        <p class="text-xs text-slate-500">ลองเปลี่ยนระดับ CEFR สถานะ หรือล้างคำค้นหา</p>
+        <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">
+          แสดงคำศัพท์ทั้งหมด
+        </button>
+      </div>
+
+      <!-- 3D Flip Card Container -->
+      <div id="fcCardWrapper" class="perspective-1000">
+        <div id="fcCardInner" onclick="flipCard()" class="preserve-3d relative w-full min-h-[360px] sm:min-h-[400px] cursor-pointer select-none">
+
+          <!-- FRONT FACE -->
+          <div class="backface-hidden absolute inset-0 bg-white rounded-3xl border border-slate-200 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span id="fcFrontLevel" class="px-3 py-1 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-700">A1</span>
+                <span id="fcFrontPos" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 italic">noun</span>
+              </div>
+              <span id="fcFrontStatus" class="px-2.5 py-1 rounded-xl text-xs font-semibold bg-blue-50 text-blue-600">คำใหม่</span>
+            </div>
+
+            <div class="my-auto text-center space-y-3 py-4">
+              <h2 id="fcFrontWord" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 break-words">
+                vocabulary
+              </h2>
+              <p id="fcFrontIpa" class="text-base sm:text-lg text-slate-500 font-medium">
+                /vəˈkæbjələri/
+              </p>
+
+              <!-- US & UK Web Speech Buttons -->
+              <div class="flex items-center justify-center gap-2.5 pt-2">
+                <button onclick="event.stopPropagation(); speakWord(currentCard()?.word, 'en-US')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 text-xs sm:text-sm font-bold transition active:scale-95">
+                  US 🔊
+                </button>
+                <button onclick="event.stopPropagation(); speakWord(currentCard()?.word, 'en-GB')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 text-xs sm:text-sm font-bold transition active:scale-95">
+                  UK 🔊
+                </button>
+              </div>
+            </div>
+
+            <div class="text-center text-xs text-slate-400 font-medium">
+              คลิกการ์ดหรือกด Spacebar เพื่อดูคำแปล
+            </div>
+          </div>
+
+          <!-- BACK FACE -->
+          <div class="backface-hidden rotate-y-180 absolute inset-0 bg-white rounded-3xl border border-slate-200 shadow-md p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div class="flex items-center gap-2">
+                <span id="fcBackLevel" class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-emerald-100 text-emerald-700">A1</span>
+                <span id="fcBackWord" class="text-lg sm:text-xl font-extrabold text-slate-900">vocabulary</span>
+                <button onclick="event.stopPropagation(); speakWord(currentCard()?.word, 'en-US')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 text-xs font-bold text-slate-700">
+                  🔊
+                </button>
+              </div>
+              <span id="fcBackPos" class="text-xs italic text-slate-400">noun</span>
+            </div>
+
+            <div class="my-auto py-3 space-y-3.5">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">ความหมายภาษาไทย</div>
+                <div id="fcBackThai" class="text-2xl sm:text-3xl font-bold text-indigo-700 mt-0.5">
+                  คำศัพท์
+                </div>
+              </div>
+
+              <div id="fcBackDefBox">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Definition</div>
+                <p id="fcBackDef" class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                  All the words known and used by a particular person.
+                </p>
+              </div>
+
+              <div id="fcBackExampleBox" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">ตัวอย่างประโยค</span>
+                  <button onclick="event.stopPropagation(); speakWord(currentCard()?.exampleEn, 'en-US')" class="text-xs font-semibold text-indigo-600 hover:underline">
+                    ฟังประโยค 🔊
+                  </button>
+                </div>
+                <p id="fcBackExEn" class="text-xs sm:text-sm font-semibold text-slate-800">
+                  Reading books helps expand your vocabulary.
+                </p>
+                <p id="fcBackExTh" class="text-xs text-slate-500">
+                  การอ่านหนังสือช่วยเพิ่มพูนคลังคำศัพท์ของคุณ
+                </p>
+              </div>
+
+              <div id="fcBackSynonymsBox" class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-bold text-slate-400 mr-1">คำพ้องความหมาย:</span>
+                <div id="fcBackSynonyms" class="flex flex-wrap gap-1.5"></div>
+              </div>
+            </div>
+
+            <div class="text-center text-[11px] text-slate-400">
+              กดปุ่มด้านล่าง (1–4) เพื่อประเมินความจำ
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Spaced Repetition Rating Buttons -->
+      <div id="fcRatingBar" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button onclick="rateCurrentCard(1)" class="py-3 px-3 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs sm:text-sm font-bold transition active:scale-95">
+          1 ลืม (Again)
+        </button>
+        <button onclick="rateCurrentCard(2)" class="py-3 px-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-700 text-xs sm:text-sm font-bold transition active:scale-95">
+          2 ยาก (Hard)
+        </button>
+        <button onclick="rateCurrentCard(3)" class="py-3 px-3 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-700 text-xs sm:text-sm font-bold transition active:scale-95">
+          3 ดี (Good)
+        </button>
+        <button onclick="rateCurrentCard(4)" class="py-3 px-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs sm:text-sm font-bold transition active:scale-95">
+          4 ง่ายมาก (Easy)
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODE 2: MULTIPLE-CHOICE QUIZ                                          -->
+    <!-- ===================================================================== -->
+    <div id="view-quiz" class="hidden max-w-2xl mx-auto space-y-5">
+      <!-- Quiz Header Controls -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100">
+          <button onclick="setQuizDirection('EN_TH')" id="quizDir-EN_TH" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-600 shadow-sm transition">
+            อังกฤษ ➔ ไทย
+          </button>
+          <button onclick="setQuizDirection('TH_EN')" id="quizDir-TH_EN" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 transition">
+            ไทย ➔ อังกฤษ
+          </button>
+        </div>
+
+        <div class="flex items-center gap-4 text-xs sm:text-sm font-bold">
+          <span class="text-slate-600">คะแนน: <strong id="quizScore" class="text-indigo-600">0</strong> / <span id="quizTotal">0</span></span>
+          <span class="text-amber-600">ต่อเนื่อง: <strong id="quizStreak">0</strong> 🔥</span>
+        </div>
+      </div>
+
+      <!-- Quiz Question Card -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex items-center justify-between">
+          <span id="quizLevelBadge" class="px-3 py-1 rounded-xl text-xs font-extrabold bg-indigo-100 text-indigo-700">A1</span>
+          <button id="quizSpeakBtn" onclick="speakQuizPrompt()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-xs font-bold text-slate-700 transition">
+            ฟังเสียง 🔊
+          </button>
+        </div>
+
+        <div class="text-center py-4 space-y-2">
+          <p class="text-xs font-semibold text-slate-400">เลือกคำแปลที่ถูกต้อง</p>
+          <h2 id="quizPromptText" class="text-2xl sm:text-4xl font-extrabold text-slate-900">
+            apple
+          </h2>
+          <p id="quizPromptSub" class="text-sm text-slate-400">/ˈæp.əl/</p>
+        </div>
+
+        <!-- 4 Choices -->
+        <div id="quizChoicesContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <!-- Feedback & Next Button -->
+        <div id="quizFeedbackBar" class="hidden pt-2 flex items-center justify-between border-t border-slate-100">
+          <span id="quizFeedbackText" class="text-xs sm:text-sm font-bold"></span>
+          <button onclick="generateNextQuizQuestion()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition">
+            ข้อถัดไป →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODE 3: VOCABULARY BROWSER TABLE (25 WORDS PER PAGE)                  -->
+    <!-- ===================================================================== -->
+    <div id="view-browser" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <th class="py-3.5 px-4">คำศัพท์ / IPA</th>
+                <th class="py-3.5 px-4">ชนิดคำ</th>
+                <th class="py-3.5 px-4">ระดับ</th>
+                <th class="py-3.5 px-4">ความหมาย (ไทย)</th>
+                <th class="py-3.5 px-4 hidden md:table-cell">ตัวอย่างประโยค</th>
+                <th class="py-3.5 px-4">สถานะ</th>
+                <th class="py-3.5 px-4 text-right">ลบ</th>
+              </tr>
+            </thead>
+            <tbody id="browserTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+
+        <!-- Pagination Controls -->
+        <div class="px-4 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+          <span id="browserSummaryText" class="text-xs font-medium text-slate-500">
+            แสดง 0 รายการ
+          </span>
+          <div class="flex items-center gap-2">
+            <button onclick="changeBrowserPage(-1)" id="btnPrevPage" class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 disabled:opacity-40 text-xs font-bold text-slate-700 transition">
+              ก่อนหน้า
+            </button>
+            <span id="browserPageIndicator" class="text-xs font-bold text-slate-700 px-2">
+              หน้า 1 / 1
+            </span>
+            <button onclick="changeBrowserPage(1)" id="btnNextPage" class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 disabled:opacity-40 text-xs font-bold text-slate-700 transition">
+              ถัดไป
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 1: AI GENERATOR MODAL (+ สร้างคำศัพท์เพิ่มด้วย AI)                -->
+  <!-- ======================================================================= -->
+  <div id="aiModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-slate-200 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">สร้างคำศัพท์เพิ่มด้วย AI</h3>
+          <p class="text-xs text-slate-500">สร้างชุดคำศัพท์ 2 ภาษาพร้อมคำอ่านและตัวอย่างประโยค</p>
+        </div>
+        <button onclick="closeModal('aiModal')" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-400 font-bold">
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">ระดับ CEFR</label>
+          <select id="aiGenLevel" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-semibold">
+            <option value="A1">A1 — ผู้เริ่มต้น (Beginner)</option>
+            <option value="A2">A2 — พื้นฐาน (Elementary)</option>
+            <option value="B1" selected>B1 — ระดับกลาง (Intermediate)</option>
+            <option value="B2">B2 — ระดับกลางสูง (Upper-Intermediate)</option>
+            <option value="C1">C1 — ระดับสูง (Advanced)</option>
+            <option value="C2">C2 — เชี่ยวชาญ (Proficiency)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">หมวดหมู่คำศัพท์ (Topic)</label>
+          <select id="aiGenTopic" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-semibold">
+            <option value="General & Essential Vocabulary">คำศัพท์ทั่วไปที่พบบ่อย (General)</option>
+            <option value="Business & Workplace">ธุรกิจและการทำงาน (Business)</option>
+            <option value="Academic & Research">วิชาการและการศึกษา (Academic)</option>
+            <option value="Daily Life, Travel & Culture">ชีวิตประจำวันและการเดินทาง (Daily Life)</option>
+            <option value="Science, Technology & Innovation">วิทยาศาสตร์และเทคโนโลยี (Science & Tech)</option>
+            <option value="Idioms, Phrasal Verbs & Expressions">สำนวนและกริยาวลี (Idioms)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">จำนวนคำศัพท์ต่อรอบ</label>
+          <select id="aiGenCount" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-semibold">
+            <option value="20">20 คำ</option>
+            <option value="30" selected>30 คำ</option>
+            <option value="50">50 คำ</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="aiGenStatusBox" class="hidden p-3.5 rounded-2xl bg-indigo-50 text-indigo-700 text-xs font-semibold text-center">
+        กำลังสร้างชุดคำศัพท์ด้วย Gemini AI กรุณารอสักครู่...
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button onclick="closeModal('aiModal')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs sm:text-sm font-semibold text-slate-700">
+          ยกเลิก
+        </button>
+        <button id="btnStartAiGen" onclick="generateWordsWithAI()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          เริ่มสร้างคำศัพท์
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 2: IMPORT / EXPORT MODAL (นำเข้า / ส่งออก)                        -->
+  <!-- ======================================================================= -->
+  <div id="ioModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 border border-slate-200 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">นำเข้า / ส่งออกคลังคำศัพท์</h3>
+          <p class="text-xs text-slate-500">สำรองข้อมูลหรือนำเข้าคำศัพท์จำนวนมากผ่านไฟล์ JSON / CSV</p>
+        </div>
+        <button onclick="closeModal('ioModal')" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-400 font-bold">
+          ✕
+        </button>
+      </div>
+
+      <!-- Export Section -->
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+        <div class="text-xs font-bold text-slate-700">ส่งออกฐานข้อมูลทั้งหมด (Export)</div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="exportDatabase('json')" class="py-2.5 px-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
+            ดาวน์โหลด .JSON
+          </button>
+          <button onclick="exportDatabase('csv')" class="py-2.5 px-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
+            ดาวน์โหลด .CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Import Section -->
+      <div class="space-y-3">
+        <div class="text-xs font-bold text-slate-700">นำเข้าคำศัพท์ (Import JSON หรือ CSV)</div>
+        <input type="file" id="ioFileInput" accept=".json,.csv,.txt" onchange="handleFileImport(event)" class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100" />
+        <textarea id="ioPasteArea" rows="4" placeholder='วางข้อมูล JSON หรือ CSV (word,level,pos,thai,definition,exampleEn,exampleTh)...' class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        <button onclick="handleTextImport()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition">
+          นำเข้าจากข้อความที่วาง
+        </button>
+      </div>
+
+      <!-- Reset Progress -->
+      <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+        <span class="text-xs text-slate-500">รีเซ็ตสถานะการจำทั้งหมดกลับเป็นคำใหม่</span>
+        <button onclick="resetLearningProgress()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition">
+          รีเซ็ตความคืบหน้า
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl transition"></div>
+
+  <!-- ======================================================================= -->
+  <!-- APPLICATION LOGIC (INDEXEDDB + BACKGROUND SYNC + AI ENRICHMENT)         -->
+  <!-- ======================================================================= -->
+  <script>
+    const DB_NAME = 'CEFR10K_VocabDB';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'vocabulary';
+    const BROWSER_PAGE_SIZE = 25;
+
+    let db = null;
+    let allWords = [];
+    let filteredWords = [];
+    let currentMode = 'flashcards';
+    let currentLevel = 'ALL';
+    let fcIndex = 0;
+    let isCardFlipped = false;
+
+    // Quiz State
+    let quizDirection = 'EN_TH';
+    let quizScore = 0;
+    let quizTotal = 0;
+    let quizStreak = 0;
+    let currentQuizItem = null;
+    let quizAnswered = false;
+
+    // Browser State
+    let browserPage = 1;
+
+    // Track in-flight enrichment requests so we never duplicate calls
+    const enrichingSet = new Set();
+
+    const LEVEL_BADGE_STYLES = {
+      A1: 'bg-emerald-100 text-emerald-700',
+      A2: 'bg-teal-100 text-teal-700',
+      B1: 'bg-sky-100 text-sky-700',
+      B2: 'bg-indigo-100 text-indigo-700',
+      C1: 'bg-purple-100 text-purple-700',
+      C2: 'bg-rose-100 text-rose-700'
+    };
+
+    // =========================================================================
+    // 1. BUILT-IN STARTER SET (~180 COMPLETE BILINGUAL WORDS: 30 PER LEVEL A1-C2)
+    // =========================================================================
+    const STARTER_VOCAB = [
+      // A1 (30 words)
+      ['apple', '/ˈæp.əl/', 'noun', 'A1', 'แอปเปิล', 'A round fruit with red or green skin.', 'She eats a red apple every morning.', 'เธอกินแอปเปิลสีแดงทุกเช้า', 'fruit'],
+      ['book', '/bʊk/', 'noun', 'A1', 'หนังสือ', 'A written or printed work consisting of pages.', 'I am reading an interesting book.', 'ฉันกำลังอ่านหนังสือที่น่าสนใจเล่มหนึ่ง', 'volume, novel'],
+      ['water', '/ˈwɔː.tər/', 'noun', 'A1', 'น้ำ', 'A clear liquid essential for life.', 'Please drink plenty of water today.', 'กรุณาดื่มน้ำให้มากๆ ในวันนี้', 'liquid, H2O'],
+      ['house', '/haʊs/', 'noun', 'A1', 'บ้าน', 'A building for human habitation.', 'Their house has a lovely garden.', 'บ้านของพวกเขามีสวนที่น่ารัก', 'home, residence'],
+      ['friend', '/frend/', 'noun', 'A1', 'เพื่อน', 'A person whom one knows and likes.', 'He is my best friend from school.', 'เขาคือเพื่อนสนิทที่สุดของฉันตั้งแต่สมัยเรียน', 'companion, buddy'],
+      ['happy', '/ˈhæp.i/', 'adjective', 'A1', 'มีความสุข', 'Feeling or showing pleasure or contentment.', 'The children look very happy today.', 'เด็กๆ ดูมีความสุขมากในวันนี้', 'glad, joyful'],
+      ['school', '/skuːl/', 'noun', 'A1', 'โรงเรียน', 'An institution for educating children.', 'Classes at our school start at eight.', 'ชั้นเรียนที่โรงเรียนของเราเริ่มตอนแปดโมง', 'academy'],
+      ['family', '/ˈfæm.əl.i/', 'noun', 'A1', 'ครอบครัว', 'A group of parents and children living together.', 'We have dinner together as a family.', 'พวกเรารับประทานอาหารเย็นด้วยกันทั้งครอบครัว', 'relatives, household'],
+      ['morning', '/ˈmɔː.nɪŋ/', 'noun', 'A1', 'ตอนเช้า', 'The period of time between midnight and noon.', 'Good morning! Did you sleep well?', 'สวัสดีตอนเช้า! เมื่อคืนหลับสบายไหม', 'dawn, daybreak'],
+      ['eat', '/iːt/', 'verb', 'A1', 'กิน, รับประทาน', 'Put food into the mouth and chew and swallow it.', 'What would you like to eat for lunch?', 'คุณอยากกินอะไรเป็นมื้อกลางวัน', 'consume, dine'],
+      ['drink', '/drɪŋk/', 'verb', 'A1', 'ดื่ม', 'Take a liquid into the mouth and swallow.', 'I usually drink coffee without sugar.', 'ฉันมักจะดื่มกาแฟไม่ใส่น้ำตาล', 'sip, gulp'],
+      ['time', '/taɪm/', 'noun', 'A1', 'เวลา', 'The indefinite continued progress of existence.', 'What time does the train arrive?', 'รถไฟจะมาถึงกี่โมง', 'hour, moment'],
+      ['day', '/deɪ/', 'noun', 'A1', 'วัน', 'A period of twenty-four hours.', 'Today is a bright and sunny day.', 'วันนี้เป็นวันที่สดใสและมีแดดจ้า', 'date'],
+      ['work', '/wɜːk/', 'verb', 'A1', 'ทำงาน', 'Be engaged in physical or mental activity.', 'My parents work in a hospital.', 'พ่อแม่ของฉันทำงานอยู่ในโรงพยาบาล', 'labor, toil'],
+      ['learn', '/lɜːn/', 'verb', 'A1', 'เรียนรู้', 'Gain or acquire knowledge or skill.', 'Children learn new languages very quickly.', 'เด็กๆ เรียนรู้ภาษาใหม่ได้เร็วมาก', 'study, grasp'],
+      ['big', '/bɪɡ/', 'adjective', 'A1', 'ใหญ่', 'Of considerable size or extent.', 'Bangkok is a very big and lively city.', 'กรุงเทพฯ เป็นเมืองที่ใหญ่มากและมีชีวิตชีวา', 'large, huge'],
+      ['small', '/smɔːl/', 'adjective', 'A1', 'เล็ก', 'Of a size that is less than normal.', 'They live in a small apartment downtown.', 'พวกเขาอาศัยอยู่ในอพาร์ตเมนต์เล็กๆ ใจกลางเมือง', 'little, tiny'],
+      ['good', '/ɡʊd/', 'adjective', 'A1', 'ดี', 'To be desired or approved of.', 'You did a really good job on the project.', 'คุณทำโปรเจกต์นี้ได้ดีมากจริงๆ', 'great, fine'],
+      ['new', '/njuː/', 'adjective', 'A1', 'ใหม่', 'Not existing before; made or discovered recently.', 'She bought a new pair of running shoes.', 'เธอซื้อรองเท้าวิ่งคู่ใหม่', 'fresh, modern'],
+      ['teacher', '/ˈtiː.tʃər/', 'noun', 'A1', 'ครู, อาจารย์', 'A person who teaches, especially in a school.', 'Our English teacher is very patient.', 'ครูสอนภาษาอังกฤษของเราใจเย็นมาก', 'educator, tutor'],
+      ['student', '/ˈstjuː.dənt/', 'noun', 'A1', 'นักเรียน, นักศึกษา', 'A person who is studying at a school or university.', 'Every student must bring a notebook.', 'นักเรียนทุกคนต้องนำสมุดบันทึกมาด้วย', 'pupil, learner'],
+      ['city', '/ˈsɪt.i/', 'noun', 'A1', 'เมืองใหญ่', 'A large town.', 'Chiang Mai is a beautiful city in northern Thailand.', 'เชียงใหม่เป็นเมืองที่สวยงามทางภาคเหนือของไทย', 'metropolis, town'],
+      ['food', '/fuːd/', 'noun', 'A1', 'อาหาร', 'Any nutritious substance that people eat or drink.', 'Thai food is famous all over the world.', 'อาหารไทยมีชื่อเสียงไปทั่วโลก', 'cuisine, meal'],
+      ['money', '/ˈmʌn.i/', 'noun', 'A1', 'เงิน', 'A current medium of exchange in the form of coins and banknotes.', 'Save some money for your future trip.', 'เก็บออมเงินไว้สำหรับการเดินทางในอนาคตบ้าง', 'cash, currency'],
+      ['phone', '/fəʊn/', 'noun', 'A1', 'โทรศัพท์', 'A telephone or mobile smartphone.', 'I left my phone on the kitchen table.', 'ฉันลืมโทรศัพท์ไว้บนโต๊ะในครัว', 'mobile, telephone'],
+      ['travel', '/ˈtræv.əl/', 'verb', 'A1', 'เดินทาง, ท่องเที่ยว', 'Make a journey, typically of some length.', 'We love to travel by train across Europe.', 'พวกเราชอบเดินทางท่องเที่ยวด้วยรถไฟทั่วยุโรป', 'journey, tour'],
+      ['music', '/ˈmjuː.zɪk/', 'noun', 'A1', 'ดนตรี, เพลง', 'Vocal or instrumental sounds combined to produce beauty.', 'Listening to soft music helps me relax.', 'การฟังเพลงเบาๆ ช่วยให้ฉันผ่อนคลาย', 'melody, tune'],
+      ['weather', '/ˈweð.ər/', 'noun', 'A1', 'สภาพอากาศ', 'The state of the atmosphere at a place and time.', 'The weather is cool and pleasant this morning.', 'อากาศเช้านี้เย็นสบายน่าอยู่', 'climate'],
+      ['help', '/help/', 'verb', 'A1', 'ช่วยเหลือ', 'Make it easier for someone to do something.', 'Can you help me carry these heavy bags?', 'คุณช่วยฉันถือกระเป๋าหนักๆ เหล่านี้หน่อยได้ไหม', 'assist, aid'],
+      ['sleep', '/sliːp/', 'verb', 'A1', 'นอนหลับ', 'Rest in a state of natural unconsciousness.', 'Adults should sleep seven to eight hours a night.', 'ผู้ใหญ่ควรนอนหลับคืนละเจ็ดถึงแปดชั่วโมง', 'rest, slumber'],
+
+      // A2 (30 words)
+      ['airport', '/ˈeə.pɔːt/', 'noun', 'A2', 'สนามบิน', 'A complex of runways and buildings for aircraft.', 'We arrived at the airport two hours early.', 'พวกเรามาถึงสนามบินก่อนเวลาสองชั่วโมง', 'airfield, terminal'],
+      ['borrow', '/ˈbɒr.əʊ/', 'verb', 'A2', 'ขอยืม', 'Take and use something belonging to someone else.', 'May I borrow your umbrella for a moment?', 'ฉันขอยืมร่มของคุณสักครู่ได้ไหม', 'loan'],
+      ['careful', '/ˈkeə.fəl/', 'adjective', 'A2', 'ระมัดระวัง', 'Making sure of avoiding potential danger or harm.', 'Be careful when crossing the busy street.', 'ระมัดระวังเวลาข้ามถนนที่พลุกพล่าน', 'cautious, attentive'],
+      ['decide', '/dɪˈsaɪd/', 'verb', 'A2', 'ตัดสินใจ', 'Come to a resolution in the mind after consideration.', 'Have you decided where to go on holiday?', 'คุณตัดสินใจได้หรือยังว่าจะไปเที่ยวที่ไหน', 'choose, determine'],
+      ['explain', '/ɪkˈspleɪn/', 'verb', 'A2', 'อธิบาย', 'Make an idea or situation clear to someone.', 'Could you explain this grammar rule again?', 'คุณช่วยอธิบายกฎไวยากรณ์ข้อนี้ซ้ำอีกครั้งได้ไหม', 'clarify, describe'],
+      ['famous', '/ˈfeɪ.məs/', 'adjective', 'A2', 'มีชื่อเสียง', 'Known about by many people.', 'This temple is famous for its golden architecture.', 'วัดแห่งนี้มีชื่อเสียงด้านสถาปัตยกรรมสีทอง', 'well-known, renowned'],
+      ['healthy', '/ˈhel.θi/', 'adjective', 'A2', 'สุขภาพดี', 'In good physical or mental condition.', 'Eating vegetables keeps your body healthy.', 'การกินผักช่วยให้ร่างกายของคุณแข็งแรงสุขภาพดี', 'fit, well'],
+      ['improve', '/ɪmˈpruːv/', 'verb', 'A2', 'ปรับปรุง, พัฒนา', 'Make or become better.', 'Daily practice will improve your speaking skills.', 'การฝึกฝนทุกวันจะช่วยพัฒนาทักษะการพูดของคุณ', 'enhance, better'],
+      ['journey', '/ˈdʒɜː.ni/', 'noun', 'A2', 'การเดินทาง', 'An act of traveling from one place to another.', 'The train journey took nearly six hours.', 'การเดินทางด้วยรถไฟใช้เวลาเกือบหกชั่วโมง', 'trip, voyage'],
+      ['knowledge', '/ˈnɒl.ɪdʒ/', 'noun', 'A2', 'ความรู้', 'Facts, information, and skills acquired through experience.', 'Reading widens your knowledge of the world.', 'การอ่านช่วยเปิดโลกความรู้ของคุณให้กว้างขึ้น', 'wisdom, understanding'],
+      ['language', '/ˈlæŋ.ɡwɪdʒ/', 'noun', 'A2', 'ภาษา', 'The principal method of human communication.', 'English is an international language of business.', 'ภาษาอังกฤษเป็นภาษาสากลทางธุรกิจ', 'tongue, speech'],
+      ['message', '/ˈmes.ɪdʒ/', 'noun', 'A2', 'ข้อความ', 'A verbal, written, or recorded communication.', 'I sent you a text message ten minutes ago.', 'ฉันส่งข้อความหาคุณเมื่อสิบนาทีที่แล้ว', 'note, text'],
+      ['neighbor', '/ˈneɪ.bər/', 'noun', 'A2', 'เพื่อนบ้าน', 'A person living next door or very near.', 'Our next-door neighbor gave us fresh mangoes.', 'เพื่อนบ้านข้างบ้านเอามะม่วงสดมาให้เรา', 'resident'],
+      ['opinion', '/əˈpɪn.jən/', 'noun', 'A2', 'ความคิดเห็น', 'A view or judgment formed about something.', 'Everyone is free to share their opinion here.', 'ทุกคนมีอิสระที่จะแบ่งปันความคิดเห็นที่นี่', 'view, belief'],
+      ['prepare', '/prɪˈpeər/', 'verb', 'A2', 'เตรียมตัว, จัดเตรียม', 'Make something ready for use or consideration.', 'We need to prepare for tomorrow’s presentation.', 'เราต้องเตรียมตัวสำหรับการนำเสนอในวันพรุ่งนี้', 'arrange, ready'],
+      ['quiet', '/ˈkwaɪ.ət/', 'adjective', 'A2', 'เงียบสงบ', 'Making little or no noise.', 'The library is a quiet place to study.', 'ห้องสมุดเป็นสถานที่เงียบสงบเหมาะแก่การอ่านหนังสือ', 'silent, peaceful'],
+      ['remember', '/rɪˈmem.bər/', 'verb', 'A2', 'จำได้', 'Have in or be able to bring to one’s mind.', 'Please remember to lock the front door.', 'กรุณาจำไว้ว่าต้องล็อกประตูหน้าบ้านด้วย', 'recall, recollect'],
+      ['schedule', '/ˈʃed.juːl/', 'noun', 'A2', 'ตารางเวลา', 'A plan for carrying out a process or procedure.', 'Let me check my schedule for next Tuesday.', 'ขอฉันเช็กตารางเวลาสำหรับวันอังคารหน้าก่อนนะ', 'timetable, plan'],
+      ['traffic', '/ˈtræf.ɪk/', 'noun', 'A2', 'การจราจร', 'Vehicles moving on a road or public highway.', 'Morning traffic in the city center is very heavy.', 'การจราจรช่วงเช้าในใจกลางเมืองติดขัดมาก', 'congestion'],
+      ['umbrella', '/ʌmˈbrel.ə/', 'noun', 'A2', 'ร่ม', 'A device consisting of a circular canopy for protection against rain.', 'Take an umbrella; it looks like it will rain.', 'พกร่มไปด้วยนะ ดูเหมือนฝนกำลังจะตก', 'parasol'],
+      ['vacation', '/veɪˈkeɪ.ʃən/', 'noun', 'A2', 'วันหยุดพักร้อน', 'An extended period of leisure and recreation.', 'They are planning a summer vacation by the sea.', 'พวกเขากำลังวางแผนไปพักร้อนริมทะเลช่วงฤดูร้อน', 'holiday, break'],
+      ['welcome', '/ˈwel.kəm/', 'adjective', 'A2', 'ยินดีต้อนรับ', 'Gladly received.', 'You are always welcome to visit our office.', 'ยินดีต้อนรับคุณเสมอหากแวะมาที่สำนักงานของเรา', 'greeted'],
+      ['yesterday', '/ˈjes.tə.deɪ/', 'adverb', 'A2', 'เมื่อวานนี้', 'On the day before today.', 'We finished the entire report yesterday.', 'พวกเราทำรายงานเสร็จสมบูรณ์เมื่อวานนี้', 'previously'],
+      ['bridge', '/brɪdʒ/', 'noun', 'A2', 'สะพาน', 'A structure carrying a road or path across a river.', 'The new bridge connects both sides of the river.', 'สะพานแห่งใหม่เชื่อมสองฝั่งของแม่น้ำเข้าด้วยกัน', 'overpass'],
+      ['century', '/ˈsen.tʃər.i/', 'noun', 'A2', 'ศตวรรษ (100 ปี)', 'A period of one hundred years.', 'Technology changed rapidly in the twentieth century.', 'เทคโนโลยีเปลี่ยนแปลงอย่างรวดเร็วในศตวรรษที่ยี่สิบ', 'era, age'],
+      ['dangerous', '/ˈdeɪn.dʒər.əs/', 'adjective', 'A2', 'อันตราย', 'Able or likely to cause harm or injury.', 'Swimming during a storm is very dangerous.', 'การว่ายน้ำในช่วงพายุเข้านั้นอันตรายมาก', 'hazardous, risky'],
+      ['energetic', '/ˌen.əˈdʒet.ɪk/', 'adjective', 'A2', 'กระฉับกระเฉง, มีพลัง', 'Showing or involving great activity or vitality.', 'She feels energetic after her morning jog.', 'เธอรู้สึกกระปรี้กระเปร่าหลังวิ่งจ็อกกิ้งตอนเช้า', 'active, lively'],
+      ['furniture', '/ˈfɜː.nɪ.tʃər/', 'noun', 'A2', 'เฟอร์นิเจอร์, เครื่องเรือน', 'Large movable equipment used to make a room suitable for living.', 'They ordered wooden furniture for the living room.', 'พวกเขาสั่งเฟอร์นิเจอร์ไม้สำหรับห้องนั่งเล่น', 'furnishings'],
+      ['generous', '/ˈdʒen.ər.əs/', 'adjective', 'A2', 'ใจกว้าง, เอื้อเฟื้อ', 'Showing a readiness to give more than is necessary.', 'It was very generous of you to donate.', 'คุณใจกว้างมากที่ร่วมบริจาคในครั้งนี้', 'charitable, kind'],
+      ['honest', '/ˈɒn.ɪst/', 'adjective', 'A2', 'ซื่อสัตย์', 'Free of deceit and untruthfulness; sincere.', 'An honest person always tells the truth.', 'คนซื่อสัตย์ย่อมพูดความจริงเสมอ', 'truthful, sincere'],
+
+      // B1 (30 words)
+      ['achieve', '/əˈtʃiːv/', 'verb', 'B1', 'บรรลุผลสำเร็จ', 'Successfully bring about or reach a desired objective.', 'Hard work is essential to achieve your goals.', 'การทำงานหนักเป็นสิ่งจำเป็นต่อการบรรลุเป้าหมาย', 'accomplish, attain'],
+      ['advantage', '/ədˈvɑːn.tɪdʒ/', 'noun', 'B1', 'ข้อได้เปรียบ, ประโยชน์', 'A condition or circumstance that puts one in a favorable position.', 'Speaking two languages is a major career advantage.', 'การพูดได้สองภาษาเป็นข้อได้เปรียบสำคัญในการทำงาน', 'benefit, edge'],
+      ['ambitious', '/æmˈbɪʃ.əs/', 'adjective', 'B1', 'ทะเยอทะยาน, มุ่งมั่น', 'Having or showing a strong desire and determination to succeed.', 'She is an ambitious young entrepreneur.', 'เธอเป็นผู้ประกอบการรุ่นใหม่ที่มีความมุ่งมั่นสูง', 'driven, determined'],
+      ['ancient', '/ˈeɪn.ʃənt/', 'adjective', 'B1', 'โบราณ, เก่าแก่', 'Belonging to the very distant past.', 'Tourists explored the ancient ruins of Ayutthaya.', 'นักท่องเที่ยวสำรวจโบราณสถานเก่าแก่ของอยุธยา', 'antique, archaic'],
+      ['annoyed', '/əˈnɔɪd/', 'adjective', 'B1', 'รำคาญ, หงุดหงิด', 'Slightly angry; irritated.', 'He was annoyed by the constant construction noise.', 'เขารู้สึกหงุดหงิดกับเสียงก่อสร้างที่ดังตลอดเวลา', 'irritated, bothered'],
+      ['approach', '/əˈprəʊtʃ/', 'noun', 'B1', 'แนวทาง, วิธีการเข้าถึง', 'A way of dealing with a situation or problem.', 'We need a fresh approach to solve this issue.', 'เราต้องการแนวทางใหม่ในการแก้ไขปัญหานี้', 'method, strategy'],
+      ['available', '/əˈveɪ.lə.bəl/', 'adjective', 'B1', 'ว่าง, พร้อมใช้งาน', 'Able to be used or obtained; at someone’s disposal.', 'Are there any tickets available for tonight’s show?', 'ยังมีตั๋วว่างสำหรับการแสดงคืนนี้ไหม', 'accessible, free'],
+      ['benefit', '/ˈben.ɪ.fɪt/', 'noun', 'B1', 'ผลประโยชน์, ข้อดี', 'An advantage or profit gained from something.', 'Regular exercise brings many health benefits.', 'การออกกำลังกายสม่ำเสมอให้ประโยชน์ต่อสุขภาพมากมาย', 'gain, advantage'],
+      ['challenge', '/ˈtʃæl.ɪndʒ/', 'noun', 'B1', 'ความท้าทาย', 'A task or situation that tests someone’s abilities.', 'Learning a new skill is always an exciting challenge.', 'การเรียนรู้ทักษะใหม่เป็นความท้าทายที่น่าตื่นเต้นเสมอ', 'test, obstacle'],
+      ['confident', '/ˈkɒn.fɪ.dənt/', 'adjective', 'B1', 'มั่นใจในตนเอง', 'Feeling or showing certainty about something.', 'She felt confident before stepping onto the stage.', 'เธอรู้สึกมั่นใจก่อนก้าวขึ้นไปบนเวที', 'assured, self-reliant'],
+      ['consider', '/kənˈsɪd.ər/', 'verb', 'B1', 'พิจารณา', 'Think carefully about something before making a decision.', 'Please consider all options before signing the contract.', 'กรุณาพิจารณาทุกทางเลือกก่อนเซ็นสัญญา', 'contemplate, weigh'],
+      ['convenient', '/kənˈviː.ni.ənt/', 'adjective', 'B1', 'สะดวกสบาย', 'Fitting in well with a person’s needs, activities, and plans.', 'Online banking is fast and convenient.', 'ธนาคารออนไลน์นั้นรวดเร็วและสะดวกสบาย', 'handy, suitable'],
+      ['create', '/kriˈeɪt/', 'verb', 'B1', 'สร้างสรรค์', 'Bring something into existence.', 'The designer aims to create eco-friendly packaging.', 'นักออกแบบตั้งใจสร้างสรรค์บรรจุภัณฑ์ที่เป็นมิตรต่อสิ่งแวดล้อม', 'produce, invent'],
+      ['culture', '/ˈkʌl.tʃər/', 'noun', 'B1', 'วัฒนธรรม', 'The customs, arts, and social institutions of a nation.', 'Experiencing local culture makes traveling meaningful.', 'การสัมผัสวัฒนธรรมท้องถิ่นทำให้การเดินทางมีความหมาย', 'heritage, tradition'],
+      ['develop', '/dɪˈvel.əp/', 'verb', 'B1', 'พัฒนา, เติบโต', 'Grow or cause to grow and become more mature or advanced.', 'The company plans to develop a new mobile app.', 'บริษัทวางแผนที่จะพัฒนาแอปพลิเคชันมือถือตัวใหม่', 'expand, advance'],
+      ['efficient', '/ɪˈfɪʃ.ənt/', 'adjective', 'B1', 'มีประสิทธิภาพ', 'Achieving maximum productivity with minimum wasted effort.', 'Electric vehicles are more energy-efficient.', 'รถยนต์ไฟฟ้ามีประสิทธิภาพการใช้พลังงานมากกว่า', 'effective, productive'],
+      ['encourage', '/ɪnˈkʌr.ɪdʒ/', 'verb', 'B1', 'ให้กำลังใจ, สนับสนุน', 'Give support, confidence, or hope to someone.', 'Teachers should encourage students to ask questions.', 'ครูควรสนับสนุนให้นักเรียนกล้าตั้งคำถาม', 'motivate, inspire'],
+      ['environment', '/ɪnˈvaɪ.rən.mənt/', 'noun', 'B1', 'สิ่งแวดล้อม', 'The surroundings or conditions in which a person or animal lives.', 'We must protect the marine environment from plastic waste.', 'เราต้องปกป้องสิ่งแวดล้อมทางทะเลจากขยะพลาสติก', 'surroundings, habitat'],
+      ['experience', '/ɪkˈspɪə.ri.əns/', 'noun', 'B1', 'ประสบการณ์', 'Practical contact with and observation of facts or events.', 'Volunteering abroad was an unforgettable experience.', 'การเป็นอาสาสมัครในต่างประเทศเป็นประสบการณ์ที่ลืมไม่ลง', 'background, exposure'],
+      ['flexible', '/ˈflek.sə.bəl/', 'adjective', 'B1', 'ยืดหยุ่น', 'Able to be easily modified to respond to altered circumstances.', 'Our company offers flexible working hours.', 'บริษัทของเรามีชั่วโมงการทำงานที่ยืดหยุ่น', 'adaptable, versatile'],
+      ['grateful', '/ˈɡreɪt.fəl/', 'adjective', 'B1', 'ซาบซึ้งใจ, ขอบคุณ', 'Feeling or showing an appreciation of kindness.', 'I am deeply grateful for all your support.', 'ฉันรู้สึกซาบซึ้งใจอย่างยิ่งสำหรับการสนับสนุนทั้งหมดของคุณ', 'thankful, appreciative'],
+      ['habit', '/ˈhæb.ɪt/', 'noun', 'B1', 'นิสัย, ความเคยชิน', 'A settled or regular tendency or practice.', 'Waking up early is a healthy daily habit.', 'การตื่นเช้าเป็นนิสัยประจำวันที่ดีต่อสุขภาพ', 'routine, custom'],
+      ['independent', '/ˌɪn.dɪˈpen.dənt/', 'adjective', 'B1', 'พึ่งพาตนเองได้, อิสระ', 'Free from outside control; not depending on another.', 'Living alone taught him to be more independent.', 'การใช้ชีวิตคนเดียวสอนให้เขาพึ่งพาตนเองได้มากขึ้น', 'self-sufficient, free'],
+      ['manage', '/ˈmæn.ɪdʒ/', 'verb', 'B1', 'จัดการ, บริหาร', 'Be in charge of a business, organization, or undertaking.', 'Learning how to manage stress is crucial.', 'การเรียนรู้วิธีจัดการความเครียดเป็นสิ่งสำคัญมาก', 'handle, direct'],
+      ['necessary', '/ˈnes.ə.ser.i/', 'adjective', 'B1', 'จำเป็น', 'Required to be done, achieved, or present; needed.', 'A valid passport is necessary for international flights.', 'หนังสือเดินทางที่ยังไม่หมดอายุเป็นสิ่งจำเป็นสำหรับเที่ยวบินระหว่างประเทศ', 'essential, required'],
+      ['opportunity', '/ˌɒp.əˈtʃuː.nə.ti/', 'noun', 'B1', 'โอกาส', 'A set of circumstances that makes it possible to do something.', 'This scholarship is a wonderful opportunity to study abroad.', 'ทุนการศึกษานี้เป็นโอกาสอันยอดเยี่ยมในการไปเรียนต่อต่างประเทศ', 'chance, opening'],
+      ['patient', '/ˈpeɪ.ʃənt/', 'adjective', 'B1', 'อดทน', 'Able to accept or tolerate delays or problems without becoming annoyed.', 'You have to be patient when learning a complex instrument.', 'คุณต้องอดทนเมื่อฝึกเล่นเครื่องดนตรีที่ซับซ้อน', 'tolerant, calm'],
+      ['recommend', '/ˌrek.əˈmend/', 'verb', 'B1', 'แนะนำ', 'Put forward someone or something with approval.', 'Can you recommend a good seafood restaurant nearby?', 'คุณช่วยแนะนำร้านอาหารทะเลอร่อยๆ แถวนี้หน่อยได้ไหม', 'suggest, advise'],
+      ['reliable', '/rɪˈlaɪ.ə.bəl/', 'adjective', 'B1', 'เชื่อถือได้, ไว้ใจได้', 'Consistently good in quality or performance; able to be trusted.', 'Public transportation here is clean and reliable.', 'ระบบขนส่งสาธารณะที่นี่สะอาดและเชื่อถือได้', 'dependable, trustworthy'],
+      ['solution', '/səˈluː.ʃən/', 'noun', 'B1', 'ทางออก, วิธีแก้ปัญหา', 'A means of solving a problem or dealing with a difficult situation.', 'Solar power offers a clean solution to energy shortages.', 'พลังงานแสงอาทิตย์เป็นทางออกที่สะอาดสำหรับปัญหาขาดแคลนพลังงาน', 'answer, resolution'],
+
+      // B2 (30 words)
+      ['abandon', '/əˈbæn.dən/', 'verb', 'B2', 'ละทิ้ง, ยกเลิก', 'Cease to support or look after; give up completely.', 'They had to abandon the hike due to heavy fog.', 'พวกเขาต้องยกเลิกการเดินป่าเนื่องจากหมอกลงจัด', 'desert, forsake'],
+      ['accurate', '/ˈæk.jər.ət/', 'adjective', 'B2', 'แม่นยำ, ถูกต้อง', 'Correct in all details; exact.', 'The weather forecast turned out to be remarkably accurate.', 'การพยากรณ์อากาศแม่นยำอย่างน่าทึ่ง', 'precise, exact'],
+      ['acknowledge', '/əkˈnɒl.ɪdʒ/', 'verb', 'B2', 'ยอมรับ, รับทราบ', 'Accept or admit the existence or truth of.', 'The company acknowledged the delay and apologized.', 'บริษัทยอมรับความล่าช้าและกล่าวขออภัย', 'admit, recognize'],
+      ['adequate', '/ˈæd.ɪ.kwət/', 'adjective', 'B2', 'เพียงพอ, เหมาะสม', 'Satisfactory or acceptable in quality or quantity.', 'Ensure the room has adequate ventilation.', 'ตรวจสอบให้แน่ใจว่าห้องมีการระบายอากาศที่เพียงพอ', 'sufficient, enough'],
+      ['allocate', '/ˈæl.ə.keɪt/', 'verb', 'B2', 'จัดสรร, แบ่งปัน', 'Distribute resources or duties for a particular purpose.', 'The government allocated funds for renewable energy research.', 'รัฐบาลจัดสรรงบประมาณสำหรับการวิจัยพลังงานหมุนเวียน', 'assign, allot'],
+      ['analyze', '/ˈæn.əl.aɪz/', 'verb', 'B2', 'วิเคราะห์', 'Examine methodically and in detail.', 'Scientists analyze data to identify climate patterns.', 'นักวิทยาศาสตร์วิเคราะห์ข้อมูลเพื่อระบุรูปแบบสภาพภูมิอากาศ', 'examine, inspect'],
+      ['apparent', '/əˈpær.ənt/', 'adjective', 'B2', 'ชัดเจน, เห็นได้ชัด', 'Clearly visible or understood; obvious.', 'It soon became apparent that we needed a larger venue.', 'ไม่นานก็เห็นได้ชัดว่าเราต้องการสถานที่จัดงานที่ใหญ่กว่านี้', 'obvious, evident'],
+      ['artificial', '/ˌɑː.tɪˈfɪʃ.əl/', 'adjective', 'B2', 'เทียม, ประดิษฐ์ขึ้น', 'Made or produced by human beings rather than occurring naturally.', 'Artificial intelligence is transforming modern healthcare.', 'ปัญญาประดิษฐ์กำลังพลิกโฉมวงการสาธารณสุขยุคใหม่', 'synthetic, man-made'],
+      ['assess', '/əˈses/', 'verb', 'B2', 'ประเมินผล', 'Evaluate or estimate the nature, ability, or quality of.', 'Exams are used to assess students’ understanding.', 'การสอบถูกนำมาใช้เพื่อประเมินความเข้าใจของนักเรียน', 'evaluate, gauge'],
+      ['assumption', '/əˈsʌmp.ʃən/', 'noun', 'B2', 'ข้อสันนิษฐาน, การทึกทักเอาเอง', 'A thing that is accepted as true without proof.', 'Do not make assumptions before hearing both sides.', 'อย่าเพิ่งด่วนสรุปไปเองก่อนที่จะรับฟังความทั้งสองฝ่าย', 'presumption, premise'],
+      ['capacity', '/kəˈpæs.ə.ti/', 'noun', 'B2', 'ความจุ, ศักยภาพ', 'The maximum amount that something can contain or produce.', 'The stadium has a seating capacity of fifty thousand.', 'สนามกีฬามีความจุที่นั่งห้าหมื่นที่นั่ง', 'volume, capability'],
+      ['coherent', '/kəʊˈhɪə.rənt/', 'adjective', 'B2', 'สอดคล้องกัน, ชัดเจนเป็นเหตุเป็นผล', 'Logical and consistent.', 'She presented a clear and coherent argument.', 'เธอนำเสนอข้อโต้แย้งที่ชัดเจนและมีเหตุผลสอดคล้องกัน', 'logical, consistent'],
+      ['collaborate', '/kəˈlæb.ə.reɪt/', 'verb', 'B2', 'ร่วมมือกันทำงาน', 'Work jointly on an activity, especially to produce or create something.', 'Researchers from three universities collaborated on the study.', 'นักวิจัยจากสามมหาวิทยาลัยร่วมมือกันทำการศึกษานี้', 'cooperate, partner'],
+      ['comprehensive', '/ˌkɒm.prɪˈhen.sɪv/', 'adjective', 'B2', 'ครอบคลุม, รอบด้าน', 'Complete; including all or nearly all elements or aspects.', 'We offer a comprehensive guide to learning English.', 'เรานำเสนอคู่มือการเรียนภาษาอังกฤษที่ครอบคลุมทุกด้าน', 'thorough, complete'],
+      ['consequence', '/ˈkɒn.sɪ.kwəns/', 'noun', 'B2', 'ผลที่ตามมา', 'A result or effect of an action or condition.', 'Every decision carries its own consequences.', 'ทุกการตัดสินใจย่อมมีผลที่ตามมาเสมอ', 'result, outcome'],
+      ['controversial', '/ˌkɒn.trəˈvɜː.ʃəl/', 'adjective', 'B2', 'ที่เป็นประเด็นถกเถียง', 'Giving rise or likely to give rise to public disagreement.', 'The new tax policy proved to be highly controversial.', 'นโยบายภาษีใหม่กลายเป็นประเด็นถกเถียงอย่างหนัก', 'debatable, disputed'],
+      ['crucial', '/ˈkruː.ʃəl/', 'adjective', 'B2', 'สำคัญยิ่ง, วิกฤต', 'Decisive or critical, especially in the success or failure of something.', 'Clear communication is crucial during an emergency.', 'การสื่อสารที่ชัดเจนมีความสำคัญอย่างยิ่งในภาวะฉุกเฉิน', 'vital, critical'],
+      ['demonstrate', '/ˈdem.ən.streɪt/', 'verb', 'B2', 'สาธิต, แสดงให้เห็น', 'Clearly show the existence or truth of something by giving proof.', 'The experiment demonstrated how quickly heat transfers.', 'การทดลองแสดงให้เห็นว่าความร้อนถ่ายเทได้เร็วเพียงใด', 'illustrate, prove'],
+      ['diminish', '/dɪˈmɪn.ɪʃ/', 'verb', 'B2', 'ลดน้อยลง, บั่นทอน', 'Make or become less.', 'Nothing could diminish her enthusiasm for painting.', 'ไม่มีสิ่งใดสามารถลดทอนความกระตือรือร้นในการวาดภาพของเธอได้', 'decrease, lessen'],
+      ['diverse', '/daɪˈvɜːs/', 'adjective', 'B2', 'หลากหลาย', 'Showing a great deal of variety; very different.', 'London is known for its culturally diverse population.', 'ลอนดอนเป็นที่รู้จักในฐานะเมืองที่มีประชากรหลากหลายทางวัฒนธรรม', 'varied, assorted'],
+      ['emphasize', '/ˈem.fə.saɪz/', 'verb', 'B2', 'เน้นย้ำ', 'Give special importance or prominence to something.', 'The report emphasizes the need for cybersecurity.', 'รายงานเน้นย้ำถึงความจำเป็นด้านความปลอดภัยทางไซเบอร์', 'highlight, stress'],
+      ['enhance', '/ɪnˈhɑːns/', 'verb', 'B2', 'ยกระดับ, เสริมสร้าง', 'Intensify, increase, or further improve the quality or value.', 'Good lighting can dramatically enhance a photograph.', 'แสงที่ดีสามารถยกระดับความสวยงามของภาพถ่ายได้อย่างมาก', 'boost, improve'],
+      ['inevitable', '/ɪˈnev.ɪ.tə.bəl/', 'adjective', 'B2', 'หลีกเลี่ยงไม่ได้', 'Certain to happen; unavoidable.', 'Change is an inevitable part of growing up.', 'การเปลี่ยนแปลงเป็นสิ่งที่หลีกเลี่ยงไม่ได้ของการเติบโต', 'unavoidable, certain'],
+      ['innovative', '/ˈɪn.ə.və.tɪv/', 'adjective', 'B2', 'ที่เป็นนวัตกรรม, สร้างสรรค์สิ่งใหม่', 'Featuring new methods; advanced and original.', 'The startup won an award for its innovative design.', 'สตาร์ทอัพได้รับรางวัลจากการออกแบบที่เป็นนวัตกรรมใหม่', 'inventive, original'],
+      ['interpret', '/ɪnˈtɜː.prɪt/', 'verb', 'B2', 'ตีความ, แปลความหมาย', 'Explain the meaning of information, words, or actions.', 'Different readers may interpret the poem differently.', 'ผู้อ่านแต่ละคนอาจตีความบทกวีนี้แตกต่างกันไป', 'decode, translate'],
+      ['maintain', '/meɪnˈteɪn/', 'verb', 'B2', 'รักษาไว้, บำรุงรักษา', 'Cause or enable a condition or state of affairs to continue.', 'It is important to maintain a healthy work-life balance.', 'การรักษาสมดุลระหว่างชีวิตและการทำงานเป็นสิ่งสำคัญ', 'preserve, sustain'],
+      ['obstacle', '/ˈɒb.stə.kəl/', 'noun', 'B2', 'อุปสรรค, สิ่งกีดขวาง', 'A thing that blocks one’s way or prevents progress.', 'Lack of funding was the main obstacle to the project.', 'การขาดเงินทุนเป็นอุปสรรคหลักของโครงการนี้', 'barrier, hurdle'],
+      ['perspective', '/pəˈspek.tɪv/', 'noun', 'B2', 'มุมมอง, ทัศนคติ', 'A particular attitude toward or way of regarding something.', 'Traveling gives you a broader perspective on life.', 'การเดินทางช่วยให้คุณมีมุมมองต่อชีวิตที่กว้างขึ้น', 'viewpoint, outlook'],
+      ['phenomenon', '/fəˈnɒm.ɪ.nən/', 'noun', 'B2', 'ปรากฏการณ์', 'A fact or situation that is observed to exist or happen.', 'The northern lights are a breathtaking natural phenomenon.', 'แสงเหนือเป็นปรากฏการณ์ทางธรรมชาติที่น่าตื่นตาตื่นใจ', 'occurrence, marvel'],
+      ['sustainable', '/səˈsteɪ.nə.bəl/', 'adjective', 'B2', 'ยั่งยืน', 'Able to be maintained at a certain rate or level without depleting resources.', 'Businesses are investing in sustainable packaging solutions.', 'ภาคธุรกิจกำลังลงทุนในโซลูชันบรรจุภัณฑ์ที่ยั่งยืน', 'eco-friendly, viable'],
+
+      // C1 (30 words)
+      ['ambiguous', '/æmˈbɪɡ.ju.əs/', 'adjective', 'C1', 'กำกวม, คลุมเครือ', 'Open to more than one interpretation; having a double meaning.', 'The wording of the clause is deliberately ambiguous.', 'ถ้อยคำในข้อสัญญานี้มีความกำกวมโดยเจตนา', 'vague, equivocal'],
+      ['arbitrary', '/ˈɑː.bɪ.trər.i/', 'adjective', 'C1', 'ตามอำเภอใจ, ไม่มีหลักเกณฑ์ตายตัว', 'Based on random choice or personal whim rather than reason.', 'The selection process seemed completely arbitrary.', 'กระบวนการคัดเลือกดูเหมือนจะไม่มีหลักเกณฑ์ที่ชัดเจนเลย', 'random, capricious'],
+      ['articulate', '/ɑːˈtɪk.jə.lət/', 'adjective', 'C1', 'พูดจาฉะฉาน, ชัดถ้อยชัดคำ', 'Having or showing the ability to speak fluently and coherently.', 'She is an articulate speaker who captivates audiences.', 'เธอเป็นนักพูดที่ฉะฉานและดึงดูดใจผู้ฟังได้อยู่หมัด', 'eloquent, fluent'],
+      ['autonomous', '/ɔːˈtɒn.ə.məs/', 'adjective', 'C1', 'เป็นอิสระ, ปกครองตนเอง', 'Acting independently or having the freedom to do so.', 'Autonomous vehicles rely on advanced sensors and AI.', 'ยานยนต์ไร้คนขับอาศัยเซ็นเซอร์ขั้นสูงและปัญญาประดิษฐ์', 'independent, self-governing'],
+      ['catalyst', '/ˈkæt.əl.ɪst/', 'noun', 'C1', 'ตัวเร่งปฏิกิริยา, ตัวกระตุ้น', 'A person or thing that precipitates an event or change.', 'The discovery acted as a catalyst for medical reform.', 'การค้นพบนี้ทำหน้าที่เป็นตัวเร่งให้เกิดการปฏิรูปทางการแพทย์', 'spark, stimulus'],
+      ['compelling', '/kəmˈpel.ɪŋ/', 'adjective', 'C1', 'น่าเชื่อถืออย่างยิ่ง, น่าดึงดูดใจ', 'Evoking interest, attention, or admiration in a powerfully irresistible way.', 'The lawyer presented compelling evidence to the jury.', 'ทนายความนำเสนอหลักฐานที่น่าเชื่อถืออย่างยิ่งต่อคณะลูกขุน', 'convincing, persuasive'],
+      ['consolidate', '/kənˈsɒl.ɪ.deɪt/', 'verb', 'C1', 'รวมเข้าด้วยกัน, ทำให้มั่นคง', 'Make something physically stronger or more solid; combine into a single unit.', 'The company consolidated its regional offices into one hub.', 'บริษัทรวมสำนักงานระดับภูมิภาคเข้าเป็นศูนย์กลางเดียว', 'merge, strengthen'],
+      ['contradict', '/ˌkɒn.trəˈdɪkt/', 'verb', 'C1', 'ขัดแย้ง, โต้แย้ง', 'Deny the truth of a statement by asserting the opposite.', 'His actions directly contradict his earlier promises.', 'การกระทำของเขาขัดแย้งกับคำสัญญาที่ให้ไว้ก่อนหน้านี้โดยตรง', 'oppose, refute'],
+      ['credibility', '/ˌkred.əˈbɪl.ə.ti/', 'noun', 'C1', 'ความน่าเชื่อถือ', 'The quality of being trusted and believed in.', 'Publishing verified data enhances a journal’s credibility.', 'การเผยแพร่ข้อมูลที่ตรวจสอบแล้วช่วยเพิ่มความน่าเชื่อถือของวารสาร', 'reliability, integrity'],
+      ['deteriorate', '/dɪˈtɪə.ri.ə.reɪt/', 'verb', 'C1', 'เสื่อมโทรมลง, แย่ลง', 'Become progressively worse.', 'Air quality tends to deteriorate during the dry season.', 'คุณภาพอากาศมักจะแย่ลงในช่วงฤดูแล้ง', 'decline, worsen'],
+      ['discrepancy', '/dɪˈskrep.ən.si/', 'noun', 'C1', 'ความคลาดเคลื่อน, ความไม่ตรงกัน', 'A lack of compatibility or similarity between two or more facts.', 'Auditors noticed a discrepancy in the financial records.', 'ผู้ตรวจสอบบัญชีพบความคลาดเคลื่อนในบันทึกทางการเงิน', 'inconsistency, mismatch'],
+      ['eloquent', '/ˈel.ə.kwənt/', 'adjective', 'C1', 'สละสลวย, คมคาย', 'Fluent or persuasive in speaking or writing.', 'She delivered an eloquent speech on human rights.', 'เธอกล่าวสุนทรพจน์ได้อย่างสละสลวยในหัวข้อสิทธิมนุษยชน', 'articulate, expressive'],
+      ['empirical', '/ɪmˈpɪr.ɪ.kəl/', 'adjective', 'C1', 'เชิงประจักษ์, จากการทดลองจริง', 'Based on observation or experience rather than theory or pure logic.', 'The hypothesis must be supported by empirical evidence.', 'สมมติฐานนี้ต้องได้รับการสนับสนุนด้วยหลักฐานเชิงประจักษ์', 'experimental, observed'],
+      ['fluctuate', '/ˈflʌk.tʃu.eɪt/', 'verb', 'C1', 'ผันผวน, ขึ้นๆ ลงๆ', 'Rise and fall irregularly in number or amount.', 'Currency exchange rates fluctuate daily.', 'อัตราแลกเปลี่ยนเงินตราผันผวนทุกวัน', 'vary, oscillate'],
+      ['formidable', '/ˈfɔː.mɪ.də.bəl/', 'adjective', 'C1', 'น่าเกรงขาม, ยิ่งใหญ่', 'Inspiring fear or respect through being impressively large or powerful.', 'Climbing Everest remains a formidable challenge.', 'การปีนยอดเขาเอเวอเรสต์ยังคงเป็นความท้าทายที่น่าเกรงขาม', 'daunting, intimidating'],
+      ['hierarchy', '/ˈhaɪə.rɑː.ki/', 'noun', 'C1', 'ลำดับชั้น', 'A system in which members are ranked according to relative status.', 'Modern startups often favor a flat hierarchy.', 'สตาร์ทอัพยุคใหม่มักนิยมโครงสร้างองค์กรแบบลำดับชั้นไม่ซับซ้อน', 'ranking, order'],
+      ['hypothetical', '/ˌhaɪ.pəˈθet.ɪ.kəl/', 'adjective', 'C1', 'ที่เป็นสมมติฐาน', 'Supposed but not necessarily real or true.', 'Let us consider a hypothetical scenario.', 'ลองพิจารณาสถานการณ์สมมติดูสักเรื่องหนึ่ง', 'theoretical, speculative'],
+      ['imminent', '/ˈɪm.ɪ.nənt/', 'adjective', 'C1', 'จวนจะเกิดขึ้น, ใกล้เข้ามา', 'About to happen.', 'Dark clouds signaled that a storm was imminent.', 'เมฆดำทะมึนส่งสัญญาณว่าพายุกำลังจะมาถึงในไม่ช้า', 'impending, approaching'],
+      ['indigenous', '/ɪnˈdɪdʒ.ɪ.nəs/', 'adjective', 'C1', 'พื้นเมือง, ดั้งเดิม', 'Originating or occurring naturally in a particular place; native.', 'We must respect the rights of indigenous communities.', 'เราต้องเคารพสิทธิของชุมชนพื้นเมือง', 'native, aboriginal'],
+      ['integrity', '/ɪnˈteɡ.rə.ti/', 'noun', 'C1', 'ความซื่อสัตย์สุจริต, บูรณภาพ', 'The quality of being honest and having strong moral principles.', 'A leader of high integrity earns lasting trust.', 'ผู้นำที่มีความซื่อสัตย์สุจริตสูงย่อมได้รับความไว้วางใจอย่างยั่งยืน', 'honesty, rectitude'],
+      ['mitigate', '/ˈmɪt.ɪ.ɡeɪt/', 'verb', 'C1', 'บรรเทา, ลดความรุนแรง', 'Make less severe, serious, or painful.', 'Planting trees helps mitigate the urban heat island effect.', 'การปลูกต้นไม้ช่วยบรรเทาปรากฏการณ์เกาะความร้อนในเมือง', 'alleviate, ease'],
+      ['nuance', '/ˈnjuː.ɑːns/', 'noun', 'C1', 'ความแตกต่างเพียงเล็กน้อย, ความละเอียดอ่อน', 'A subtle difference in or shade of meaning, expression, or sound.', 'Translators must capture every nuance of the original text.', 'นักแปลต้องเก็บทุกรายละเอียดความหมายที่ละเอียดอ่อนของต้นฉบับ', 'subtlety, shade'],
+      ['paradigm', '/ˈpær.ə.daɪm/', 'noun', 'C1', 'กระบวนทัศน์, แบบอย่าง', 'A typical example or pattern of something; a model.', 'Remote work created a new paradigm in corporate culture.', 'การทำงานทางไกลสร้างกระบวนทัศน์ใหม่ในวัฒนธรรมองค์กร', 'model, archetype'],
+      ['plausible', '/ˈplɔː.zə.bəl/', 'adjective', 'C1', 'มีเหตุผลน่าเชื่อถือ, เป็นไปได้', 'Seeming reasonable or probable.', 'That sounds like a completely plausible explanation.', 'นั่นฟังดูเป็นคำอธิบายที่มีเหตุผลน่าเชื่อถืออย่างยิ่ง', 'believable, credible'],
+      ['pragmatic', '/præɡˈmæt.ɪk/', 'adjective', 'C1', 'เน้นการปฏิบัติจริง, เชิงปฏิบัติ', 'Dealing with things sensibly and realistically.', 'We need a pragmatic solution rather than an idealistic one.', 'เราต้องการทางออกที่นำไปปฏิบัติได้จริงมากกว่าแค่ในอุดมคติ', 'practical, realistic'],
+      ['profound', '/prəˈfaʊnd/', 'adjective', 'C1', 'ลึกซึ้ง, อย่างยิ่งใหญ่', 'Very great or intense; having deep insight.', 'The book had a profound impact on my worldview.', 'หนังสือเล่มนี้มีอิทธิพลอย่างลึกซึ้งต่อโลกทัศน์ของฉัน', 'deep, intense'],
+      ['resilient', '/rɪˈzɪl.jənt/', 'adjective', 'C1', 'ยืดหยุ่นและฟื้นตัวได้เร็ว', 'Able to withstand or recover quickly from difficult conditions.', 'Coastal ecosystems need to be resilient against rising seas.', 'ระบบนิเวศชายฝั่งต้องสามารถฟื้นตัวได้เร็วต่อระดับน้ำทะเลที่สูงขึ้น', 'tough, adaptable'],
+      ['scrutinize', '/ˈskruː.tɪ.naɪz/', 'verb', 'C1', 'ตรวจสอบอย่างละเอียดถี่ถ้วน', 'Examine or inspect closely and thoroughly.', 'Regulators will scrutinize the merger agreement.', 'หน่วยงานกำกับดูแลจะตรวจสอบข้อตกลงการควบรวมกิจการอย่างละเอียด', 'examine, inspect'],
+      ['tangible', '/ˈtæn.dʒə.bəl/', 'adjective', 'C1', 'จับต้องได้, เป็นรูปธรรม', 'Perceptible by touch; clear and definite; real.', 'The new policy has already produced tangible results.', 'นโยบายใหม่ได้สร้างผลลัพธ์ที่เป็นรูปธรรมแล้ว', 'concrete, palpable'],
+      ['unprecedented', '/ʌnˈpres.ɪ.den.tɪd/', 'adjective', 'C1', 'ไม่เคยเกิดขึ้นมาก่อน', 'Never done or known before.', 'The scientific community achieved unprecedented cooperation.', 'ประชาคมวิทยาศาสตร์บรรลุความร่วมมือที่ไม่เคยเกิดขึ้นมาก่อน', 'unparalleled, novel'],
+
+      // C2 (30 words)
+      ['aberration', '/ˌæb.əˈreɪ.ʃən/', 'noun', 'C2', 'ความผิดปกติ, การเบี่ยงเบนไปจากเกณฑ์', 'A departure from what is normal, usual, or expected.', 'The sudden snowstorm in May was a meteorological aberration.', 'พายุหิมะกะทันหันในเดือนพฤษภาคมเป็นความผิดปกติทางอุตุนิยมวิทยา', 'anomaly, deviation'],
+      ['acumen', '/ˈæk.jə.mən/', 'noun', 'C2', 'ความเฉียบแหลม, ไหวพริบปฏิภาณ', 'The ability to make good judgments and quick decisions.', 'Her sharp business acumen turned the company around.', 'ไหวพริบทางธุรกิจที่เฉียบแหลมของเธอพลิกฟื้นบริษัทได้สำเร็จ', 'shrewdness, insight'],
+      ['alacrity', '/əˈlæk.rə.ti/', 'noun', 'C2', 'ความกระตือรือร้น, ความคล่องแคล่วว่องไว', 'Brisk and cheerful readiness.', 'She accepted the challenging assignment with alacrity.', 'เธอตอบรับงานที่ท้าทายนั้นด้วยความกระตือรือร้น', 'eagerness, readiness'],
+      ['anachronism', '/əˈnæk.rə.nɪ.zəm/', 'noun', 'C2', 'สิ่งที่ล้าสมัยผิดยุคผิดสมัย', 'A thing belonging or appropriate to a period other than that in which it exists.', 'In the digital age, a fax machine feels like an anachronism.', 'ในยุคดิจิทัล เครื่องแฟกซ์ให้ความรู้สึกเหมือนของที่ผิดยุคสมัย', 'relic, throwback'],
+      ['capricious', '/kəˈprɪʃ.əs/', 'adjective', 'C2', 'เอาแน่เอานอนไม่ได้, แปรปรวน', 'Given to sudden and unaccountable changes of mood or behavior.', 'Mountain weather is notoriously capricious.', 'สภาพอากาศบนภูเขาขึ้นชื่อเรื่องความแปรปรวนเอาแน่เอานอนไม่ได้', 'fickle, unpredictable'],
+      ['circumspect', '/ˈsɜː.kəm.spekt/', 'adjective', 'C2', 'สุขุมรอบคอบ, ระมัดระวัง', 'Wary and unwilling to take risks.', 'Diplomats must remain circumspect during sensitive negotiations.', 'นักการทูตต้องสุขุมรอบคอบระหว่างการเจรจาที่ละเอียดอ่อน', 'cautious, prudent'],
+      ['cogent', '/ˈkəʊ.dʒənt/', 'adjective', 'C2', 'มีน้ำหนักน่าเชื่อถือ, ชัดเจน', 'Clear, logical, and convincing.', 'He put forward a cogent case for renewable subsidies.', 'เขาเสนอเหตุผลที่มีน้ำหนักน่าเชื่อถือสำหรับการอุดหนุนพลังงานหมุนเวียน', 'compelling, persuasive'],
+      ['conundrum', '/kəˈnʌn.drəm/', 'noun', 'C2', 'ปริศนาที่แก้ยาก, ปัญหาชวนขบคิด', 'A confusing and difficult problem or question.', 'Balancing economic growth with conservation remains a conundrum.', 'การสร้างสมดุลระหว่างการเติบโตทางเศรษฐกิจกับการอนุรักษ์ยังคงเป็นโจทย์ที่ท้าทาย', 'dilemma, enigma'],
+      ['dearth', '/dɜːθ/', 'noun', 'C2', 'ความขาดแคลน, ความแร้นแค้น', 'A scarcity or lack of something.', 'There is a dearth of skilled engineers in this sector.', 'มีความขาดแคลนวิศวกรผู้เชี่ยวชาญในภาคส่วนนี้', 'scarcity, shortage'],
+      ['ebullient', '/ɪˈbʌl.i.ənt/', 'adjective', 'C2', 'ร่าเริงเบิกบานอย่างยิ่ง, เต็มไปด้วยพลัง', 'Cheerful and full of energy.', 'The team was in an ebullient mood after winning the championship.', 'ทีมอยู่ในอารมณ์ที่เบิกบานอย่างยิ่งหลังจากคว้าแชมป์มาได้', 'exuberant, buoyant'],
+      ['ephemeral', '/ɪˈfem.ər.əl/', 'adjective', 'C2', 'ชั่วคราว, ไม่จีรังยั่งยืน', 'Lasting for a very short time.', 'Fame on social media can often be ephemeral.', 'ชื่อเสียงบนโซเชียลมีเดียหลายครั้งเป็นเพียงสิ่งชั่วคราวไม่จีรัง', 'transient, fleeting'],
+      ['equanimity', '/ˌek.wəˈnɪm.ə.ti/', 'noun', 'C2', 'ความสงบนิ่งทางใจ, อุเบกขา', 'Mental calmness, composure, and evenness of temper.', 'She faced the crisis with remarkable equanimity.', 'เธอเผชิญหน้ากับวิกฤตด้วยความสงบนิ่งทางใจอย่างน่าทึ่ง', 'composure, serenity'],
+      ['esoteric', '/ˌes.əˈter.ɪk/', 'adjective', 'C2', 'ลึกลับซับซ้อน, เข้าใจได้เฉพาะกลุ่ม', 'Intended for or likely to be understood by only a small number of people.', 'Quantum cryptography can seem esoteric to laypeople.', 'การเข้ารหัสเชิงควอนตัมอาจดูซับซ้อนเข้าใจยากสำหรับคนทั่วไป', 'arcane, obscure'],
+      ['fastidious', '/fæsˈtɪd.i.əs/', 'adjective', 'C2', 'พิถีพิถัน, จู้จี้จุกจิก', 'Very attentive to and concerned about accuracy and detail.', 'He is fastidious about keeping his laboratory spotless.', 'เขาพิถีพิถันมากในการดูแลห้องปฏิบัติการให้สะอาดไร้ที่ติ', 'meticulous, particular'],
+      ['hegemony', '/hɪˈɡem.ə.ni/', 'noun', 'C2', 'การครองความเป็นใหญ่, อำนาจนำ', 'Leadership or dominance, especially by one country or social group.', 'Historians analyzed the shifting cultural hegemony of the era.', 'นักประวัติศาสตร์วิเคราะห์การเปลี่ยนผ่านของอำนาจนำทางวัฒนธรรมในยุคนั้น', 'dominance, supremacy'],
+      ['iconoclast', '/aɪˈkɒn.ə.klæst/', 'noun', 'C2', 'ผู้ท้าทายความเชื่อหรือขนบธรรมเนียมเดิม', 'A person who attacks cherished beliefs or institutions.', 'The architect was celebrated as a creative iconoclast.', 'สถาปนิกผู้นี้ได้รับการยกย่องในฐานะผู้กล้าฉีกกรอบความคิดเดิมๆ', 'nonconformist, rebel'],
+      ['idiosyncrasy', '/ˌɪd.i.əˈsɪŋ.krə.si/', 'noun', 'C2', 'ลักษณะเฉพาะตัว, นิสัยแปลกเฉพาะบุคคล', 'A mode of behavior or way of thought peculiar to an individual.', 'Every language has its own grammatical idiosyncrasies.', 'ทุกภาษาย่อมมีลักษณะเฉพาะตัวทางไวยากรณ์', 'peculiarity, quirk'],
+      ['ineffable', '/ɪnˈef.ə.bəl/', 'adjective', 'C2', 'เกินกว่าจะบรรยายเป็นคำพูดได้', 'Too great or extreme to be expressed or described in words.', 'Watching the sunrise from the summit filled us with ineffable joy.', 'การชมพระอาทิตย์ขึ้นจากยอดเขาเติมเต็มเราด้วยความปีติที่เกินจะบรรยาย', 'indescribable, unutterable'],
+      ['magnanimous', '/mæɡˈnæn.ɪ.məs/', 'adjective', 'C2', 'ใจกว้างดั่งมหาสมุทร, ไม่ถือโทษโกรธเคือง', 'Generous or forgiving, especially toward a rival or less powerful person.', 'The champion was magnanimous in victory and praised his opponent.', 'แชมป์เปี้ยนแสดงความใจกว้างในชัยชนะและกล่าวชื่นชมคู่แข่ง', 'charitable, noble'],
+      ['obfuscate', '/ˈɒb.fʌs.keɪt/', 'verb', 'C2', 'ทำให้สับสนคลุมเครือ, บิดเบือนให้เข้าใจยาก', 'Render obscure, unclear, or unintelligible.', 'Jargon should never be used to obfuscate simple facts.', 'ไม่ควรใช้ศัพท์เฉพาะทางเพื่อทำให้ข้อเท็จจริงที่เรียบง่ายดูสับสนคลุมเครือ', 'obscure, cloud'],
+      ['panacea', '/ˌpæn.əˈsiː.ə/', 'noun', 'C2', 'ยาครอบจักรวาล, วิธีแก้ปัญหาทุกอย่าง', 'A solution or remedy for all difficulties or diseases.', 'Technology is a powerful tool, though not a panacea for all social ills.', 'เทคโนโลยีเป็นเครื่องมือที่ทรงพลัง แม้ไม่ใช่ยาวิเศษที่แก้ปัญหาสังคมได้ทุกเรื่อง', 'cure-all, elixir'],
+      ['perspicacious', '/ˌpɜː.spɪˈkeɪ.ʃəs/', 'adjective', 'C2', 'มีสายตาแหลมคม, หยั่งรู้ลึกซึ้ง', 'Having a ready insight into and understanding of things.', 'Her perspicacious analysis predicted the market shift.', 'การวิเคราะห์ที่เฉียบแหลมของเธอคาดการณ์การเปลี่ยนแปลงของตลาดได้ล่วงหน้า', 'astute, perceptive'],
+      ['quintessential', '/ˌkwɪn.tɪˈsen.ʃəl/', 'adjective', 'C2', 'ที่เป็นแก่นแท้, เป็นแบบอย่างที่สมบูรณ์แบบ', 'Representing the most perfect or typical example of a quality or class.', 'Afternoon tea is a quintessential British tradition.', 'การจิบน้ำชายามบ่ายเป็นประเพณีดั้งเดิมที่เป็นเอกลักษณ์ของอังกฤษ', 'archetypal, classic'],
+      ['recalcitrant', '/rɪˈkæl.sɪ.trənt/', 'adjective', 'C2', 'ดื้อรั้น, ไม่ยอมเชื่อฟัง', 'Having an obstinately uncooperative attitude toward authority.', 'Negotiators struggled to persuade the recalcitrant committee.', 'คณะผู้เจรจาพยายามอย่างหนักในการโน้มน้าวคณะกรรมการที่ดื้อรั้น', 'obstinate, defiant'],
+      ['sagacious', '/səˈɡeɪ.ʃəs/', 'adjective', 'C2', 'ปราดเปรื่อง, สุขุมลึกซึ้ง', 'Having or showing keen mental discernment and good judgment.', 'The mentor offered sagacious advice to the young founders.', 'ที่ปรึกษาได้ให้คำแนะนำอันปราดเปรื่องแก่ผู้ก่อตั้งรุ่นใหม่', 'wise, astute'],
+      ['sycophant', '/ˈsɪk.ə.fænt/', 'noun', 'C2', 'คนประจบสอพลอ', 'A person who acts obsequiously toward someone important in order to gain advantage.', 'Effective leaders surround themselves with honest advisors, not sycophants.', 'ผู้นำที่มีประสิทธิภาพย่อมรายล้อมด้วยที่ปรึกษาที่จริงใจ ไม่ใช่คนประจบสอพลอ', 'flatterer, toady'],
+      ['ubiquitous', '/juːˈbɪk.wɪ.təs/', 'adjective', 'C2', 'มีอยู่ทุกหนทุกแห่ง', 'Present, appearing, or found everywhere.', 'Smartphones have become ubiquitous in modern daily life.', 'สมาร์ทโฟนกลายเป็นสิ่งที่มีอยู่ทุกหนทุกแห่งในชีวิตประจำวันยุคใหม่', 'omnipresent, pervasive'],
+      ['verisimilitude', '/ˌver.ɪ.sɪˈmɪl.ɪ.tjuːd/', 'noun', 'C2', 'ความสมจริง, ความคล้ายความจริง', 'The appearance of being true or real.', 'Historical accuracy gives the novel remarkable verisimilitude.', 'ความถูกต้องทางประวัติศาสตร์ทำให้นวนิยายเรื่องนี้มีความสมจริงอย่างยิ่ง', 'realism, authenticity'],
+      ['vicissitude', '/vɪˈsɪs.ɪ.tjuːd/', 'noun', 'C2', 'ความผันผวนของโชคชะตา, การเปลี่ยนแปลงขึ้นลง', 'A change of circumstances or fortune, typically one that is unwelcome.', 'They remained loyal friends through all the vicissitudes of life.', 'พวกเขายังคงเป็นเพื่อนที่ซื่อสัตย์ต่อกันผ่านทุกความผันผวนของชีวิต', 'fluctuation, ups and downs'],
+      ['zeitgeist', '/ˈtsaɪt.ɡaɪst/', 'noun', 'C2', 'จิตวิญญาณแห่งยุคสมัย', 'The defining spirit or mood of a particular period of history.', 'The film brilliantly captured the cultural zeitgeist of the nineties.', 'ภาพยนตร์เรื่องนี้ถ่ายทอดจิตวิญญาณทางวัฒนธรรมแห่งยุคเก้าศูนย์ได้อย่างยอดเยี่ยม', 'spirit of the times']
+    ];
+
+    // =========================================================================
+    // 2. INDEXEDDB INITIALIZATION & CRUD HELPERS
+    // =========================================================================
+    function openDatabase() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains(STORE_NAME)) {
+            const store = database.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+            store.createIndex('word', 'wordLower', { unique: true });
+            store.createIndex('level', 'level', { unique: false });
+            store.createIndex('status', 'status', { unique: false });
+          }
+        };
+        request.onsuccess = (e) => {
+          db = e.target.result;
+          resolve(db);
+        };
+        request.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function getAllWords() {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction([STORE_NAME], 'readonly');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function normalizeLevel(raw) {
+      if (!raw) return 'B1';
+      const u = String(raw).toUpperCase().trim();
+      const match = u.match(/\b(A1|A2|B1|B2|C1|C2)\b/);
+      if (match) return match[1];
+      if (u.includes('A1')) return 'A1';
+      if (u.includes('A2')) return 'A2';
+      if (u.includes('B1')) return 'B1';
+      if (u.includes('B2')) return 'B2';
+      if (u.includes('C1')) return 'C1';
+      if (u.includes('C2')) return 'C2';
+      return 'B1';
+    }
+
+    function bulkInsertVocab(items) {
+      return new Promise((resolve, reject) => {
+        if (!items || items.length === 0) return resolve(0);
+        const tx = db.transaction([STORE_NAME], 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        let added = 0;
+
+        for (const item of items) {
+          const rawWord = (item.word || '').trim();
+          if (!rawWord || rawWord.length > 55) continue;
+          const record = {
+            word: rawWord,
+            wordLower: rawWord.toLowerCase(),
+            ipa: (item.ipa || '').trim(),
+            pos: (item.pos || 'word').trim(),
+            level: normalizeLevel(item.level),
+            thai: (item.thai || '').trim(),
+            definition: (item.definition || '').trim(),
+            exampleEn: (item.exampleEn || '').trim(),
+            exampleTh: (item.exampleTh || '').trim(),
+            synonyms: (item.synonyms || '').trim(),
+            status: ['new', 'learning', 'mastered'].includes(item.status) ? item.status : 'new',
+            interval: item.interval || 0,
+            easeFactor: item.easeFactor || 2.5,
+            nextReview: item.nextReview || Date.now(),
+            reps: item.reps || 0
+          };
+
+          const req = store.add(record);
+          req.onsuccess = () => { added++; };
+          req.onerror = (ev) => {
+            // Silently skip duplicate words (ConstraintError on unique wordLower index)
+            ev.preventDefault();
+          };
+        }
+
+        tx.oncomplete = () => resolve(added);
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function updateVocabRecord(record) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction([STORE_NAME], 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.put(record);
+        req.onsuccess = () => resolve(true);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function deleteVocabById(id) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction([STORE_NAME], 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.delete(id);
+        req.onsuccess = () => resolve(true);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    // =========================================================================
+    // 3. SILENT BACKGROUND DATASET POPULATION (HUGGING FACE & VOCABBUILDING.ORG)
+    // =========================================================================
+    function updateHeaderProgress(syncLabelText = null) {
+      const total = allWords.length;
+      const pct = Math.min(100, (total / 10000) * 100);
+      document.getElementById('headerProgressText').textContent = `${total.toLocaleString()} / 10,000 คำ`;
+      document.getElementById('headerProgressBar').style.width = `${Math.max(2, pct)}%`;
+      document.getElementById('headerSyncLabel').textContent = syncLabelText || 'ความคืบหน้าคลังศัพท์';
+
+      // Update level pill counters
+      const counts = { ALL: total, A1: 0, A2: 0, B1: 0, B2: 0, C1: 0, C2: 0 };
+      for (const w of allWords) {
+        if (counts[w.level] !== undefined) counts[w.level]++;
+      }
+      for (const key of Object.keys(counts)) {
+        const el = document.getElementById(`count-${key}`);
+        if (el) el.textContent = counts[key].toLocaleString();
+      }
+    }
+
+    function mapExternalRecord(row) {
+      if (!row || typeof row !== 'object') return null;
+      const keys = Object.keys(row);
+      const getField = (candidates) => {
+        for (const c of candidates) {
+          const k = keys.find(key => key.toLowerCase() === c || key.toLowerCase().includes(c));
+          if (k && row[k] !== null && row[k] !== undefined && String(row[k]).trim() !== '') {
+            return String(row[k]).trim();
+          }
+        }
+        return '';
+      };
+
+      const word = getField(['word', 'headword', 'vocabulary', 'vocab', 'term', 'text', 'english']);
+      if (!word || !/^[a-zA-Z\s\-']+$/.test(word) || word.length > 50) return null;
+
+      return {
+        word,
+        ipa: getField(['ipa', 'phonetic', 'pronunciation']),
+        pos: getField(['pos', 'part_of_speech', 'partofspeech', 'type', 'category']) || 'word',
+        level: normalizeLevel(getField(['cefr', 'level', 'grade', 'band', 'difficulty', 'label'])),
+        thai: getField(['thai', 'meaning_th', 'translation_th']),
+        definition: getField(['definition', 'meaning', 'gloss', 'description']),
+        exampleEn: getField(['example', 'sentence', 'context']),
+        exampleTh: '',
+        synonyms: ''
+      };
+    }
+
+    async function syncHuggingFaceDataset() {
+      const dataset = 'w3nabil/english-cefr-wordlist';
+
+      // Strategy A: Check Hugging Face Hub API for direct CSV/JSON/JSONL files in repo
+      try {
+        const hubRes = await fetch(`https://huggingface.co/api/datasets/${dataset}`);
+        if (hubRes.ok) {
+          const meta = await hubRes.json();
+          const files = (meta.siblings || [])
+            .map(s => s.rfilename)
+            .filter(f => /\.(csv|json|jsonl|txt)$/i.test(f));
+
+          for (const filename of files) {
+            if (allWords.length >= 10000) break;
+            const rawUrl = `https://huggingface.co/datasets/${dataset}/resolve/main/${filename}`;
+            const fileRes = await fetch(rawUrl);
+            if (!fileRes.ok) continue;
+            const text = await fileRes.text();
+
+            let parsedRows = [];
+            if (filename.endsWith('.json')) {
+              const obj = JSON.parse(text);
+              parsedRows = Array.isArray(obj) ? obj : (obj.data || obj.words || []);
+            } else if (filename.endsWith('.jsonl')) {
+              parsedRows = text.split('\n').filter(Boolean).map(line => {
+                try { return JSON.parse(line); } catch (e) { return null; }
+              }).filter(Boolean);
+            } else if (filename.endsWith('.csv')) {
+              parsedRows = parseCsvRecords(text);
+            } else {
+              parsedRows = text.split('\n').filter(Boolean).map(w => ({ word: w.trim() }));
+            }
+
+            const mapped = parsedRows.map(mapExternalRecord).filter(Boolean);
+            if (mapped.length > 0) {
+              // Insert in chunks of 1000 for smooth UI responsiveness
+              for (let i = 0; i < mapped.length && allWords.length < 10000; i += 1000) {
+                const chunk = mapped.slice(i, i + 1000);
+                const added = await bulkInsertVocab(chunk);
+                if (added > 0) {
+                  allWords = await getAllWords();
+                  updateHeaderProgress(`กำลังดึงคลังศัพท์... ${allWords.length.toLocaleString()} / 10,000 คำ`);
+                }
+              }
+            }
+          }
+        }
+      } catch (e) {
+        // Proceed to Strategy B (Datasets Server)
+      }
+
+      if (allWords.length >= 10000) return;
+
+      // Strategy B: Hugging Face Datasets Server API (splits -> parallel rows batches)
+      try {
+        const splitsRes = await fetch(`https://datasets-server.huggingface.co/splits?dataset=${encodeURIComponent(dataset)}`);
+        if (!splitsRes.ok) return;
+        const splitsData = await splitsRes.json();
+        const splits = splitsData.splits || [];
+
+        for (const sp of splits) {
+          if (allWords.length >= 10000) break;
+          let offset = 0;
+          const batchLen = 100;
+          const parallelConcurrency = 4;
+          let reachedEnd = false;
+
+          while (!reachedEnd && allWords.length < 10000) {
+            const promises = [];
+            for (let p = 0; p < parallelConcurrency; p++) {
+              const currentOffset = offset + p * batchLen;
+              const url = `https://datasets-server.huggingface.co/rows?dataset=${encodeURIComponent(dataset)}&config=${encodeURIComponent(sp.config)}&split=${encodeURIComponent(sp.split)}&offset=${currentOffset}&length=${batchLen}`;
+              promises.push(fetch(url).then(r => r.ok ? r.json() : null).catch(() => null));
+            }
+
+            const results = await Promise.all(promises);
+            const batchRecords = [];
+
+            for (const data of results) {
+              if (!data || !data.rows || data.rows.length === 0) {
+                reachedEnd = true;
+                continue;
+              }
+              for (const r of data.rows) {
+                const mapped = mapExternalRecord(r.row);
+                if (mapped) batchRecords.push(mapped);
+              }
+              if (data.rows.length < batchLen) {
+                reachedEnd = true;
+              }
+            }
+
+            if (batchRecords.length > 0) {
+              const added = await bulkInsertVocab(batchRecords);
+              if (added > 0) {
+                allWords = await getAllWords();
+                updateHeaderProgress(`กำลังดึงคลังศัพท์... ${allWords.length.toLocaleString()} / 10,000 คำ`);
+              }
+            }
+
+            offset += parallelConcurrency * batchLen;
+            if (offset > 15000) break;
+          }
+        }
+      } catch (err) {
+        // Silent failure in background sync
+      }
+    }
+
+    async function fetchHtmlWithCorsFallback(targetUrl) {
+      const proxies = [
+        async (u) => {
+          const r = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(u)}`);
+          if (!r.ok) throw new Error('allorigins failed');
+          const d = await r.json();
+          return d.contents || '';
+        },
+        async (u) => {
+          const r = await fetch(`https://corsproxy.io/?${encodeURIComponent(u)}`);
+          if (!r.ok) throw new Error('corsproxy failed');
+          return await r.text();
+        }
+      ];
+
+      for (const fn of proxies) {
+        try {
+          const html = await fn(targetUrl);
+          if (html && html.length > 250) return html;
+        } catch (e) {}
+      }
+      return '';
+    }
+
+    function parseVocabularyBuildingHtml(html, pageUrl) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(html, 'text/html');
+      const extracted = [];
+      const urlLevelMatch = pageUrl.toUpperCase().match(/\b(A1|A2|B1|B2|C1|C2)\b/);
+      const fallbackLevel = urlLevelMatch ? urlLevelMatch[1] : 'B1';
+
+      // Extract from HTML tables
+      doc.querySelectorAll('table tr').forEach(tr => {
+        const cells = Array.from(tr.querySelectorAll('td, th')).map(c => c.textContent.trim());
+        if (cells.length >= 2) {
+          const word = cells[0].replace(/[^a-zA-Z\s\-']/g, '').trim();
+          if (word && word.length >= 2 && word.length <= 45 && !/^(word|vocabulary|no|#)$/i.test(word)) {
+            const joined = cells.join(' ');
+            const lvlMatch = joined.toUpperCase().match(/\b(A1|A2|B1|B2|C1|C2)\b/);
+            const posMatch = joined.toLowerCase().match(/\b(noun|verb|adjective|adverb|preposition|conjunction|pronoun)\b/);
+            const def = cells.slice(1).find(c => c.length > 6 && !/^(A1|A2|B1|B2|C1|C2)$/i.test(c)) || '';
+            extracted.push({
+              word,
+              pos: posMatch ? posMatch[1] : 'word',
+              level: lvlMatch ? lvlMatch[1] : fallbackLevel,
+              definition: def
+            });
+          }
+        }
+      });
+
+      // Extract from list items & bold entries
+      doc.querySelectorAll('article li, .entry-content li, main li, .entry-content p').forEach(el => {
+        const txt = el.textContent.trim();
+        if (txt.length < 4 || txt.length > 320) return;
+        const strong = el.querySelector('strong, b');
+        let word = '';
+        let def = '';
+        if (strong) {
+          word = strong.textContent.replace(/[^a-zA-Z\s\-']/g, '').trim();
+          def = txt.replace(strong.textContent, '').replace(/^[\s:\-–—]+/, '').trim();
+        } else {
+          const m = txt.match(/^([a-zA-Z\-']{2,30})\s*[\-–—:]\s*(.+)$/);
+          if (m) {
+            word = m[1].trim();
+            def = m[2].trim();
+          }
+        }
+        if (word && /^[a-zA-Z\s\-']+$/.test(word) && word.split(/\s+/).length <= 3) {
+          const lvlMatch = txt.toUpperCase().match(/\b(A1|A2|B1|B2|C1|C2)\b/);
+          extracted.push({
+            word,
+            pos: 'word',
+            level: lvlMatch ? lvlMatch[1] : fallbackLevel,
+            definition: def.slice(0, 200)
+          });
+        }
+      });
+
+      // Collect subpage links on vocabularybuilding.org/english/
+      const links = new Set();
+      doc.querySelectorAll('a[href]').forEach(a => {
+        try {
+          const full = new URL(a.getAttribute('href'), pageUrl).href.split('#')[0];
+          if (full.startsWith('https://vocabularybuilding.org/english/') && full !== pageUrl) {
+            links.add(full);
+          }
+        } catch (e) {}
+      });
+
+      return { extracted, links: Array.from(links) };
+    }
+
+    async function syncVocabularyBuildingOrg() {
+      if (allWords.length >= 10000) return;
+      const visited = new Set();
+      const queue = ['https://vocabularybuilding.org/english/'];
+      const maxPages = 14;
+
+      while (queue.length > 0 && visited.size < maxPages && allWords.length < 10000) {
+        const url = queue.shift();
+        if (visited.has(url)) continue;
+        visited.add(url);
+
+        const html = await fetchHtmlWithCorsFallback(url);
+        if (!html) continue;
+
+        const { extracted, links } = parseVocabularyBuildingHtml(html, url);
+        if (extracted.length > 0) {
+          const added = await bulkInsertVocab(extracted);
+          if (added > 0) {
+            allWords = await getAllWords();
+            updateHeaderProgress(`กำลังดึงคลังศัพท์... ${allWords.length.toLocaleString()} / 10,000 คำ`);
+          }
+        }
+
+        // Prioritize CEFR level subpages
+        links.sort((a, b) => (/(a1|a2|b1|b2|c1|c2|cefr)/i.test(a) ? -1 : 1));
+        for (const l of links) {
+          if (!visited.has(l) && !queue.includes(l)) queue.push(l);
+        }
+      }
+    }
+
+    async function runSilentBackgroundPopulation() {
+      if (allWords.length >= 9500) return;
+      updateHeaderProgress(`กำลังดึงคลังศัพท์... ${allWords.length.toLocaleString()} / 10,000 คำ`);
+
+      await syncHuggingFaceDataset();
+      if (allWords.length < 10000) {
+        await syncVocabularyBuildingOrg();
+      }
+
+      allWords = await getAllWords();
+      updateHeaderProgress(null);
+      refreshCurrentView();
+    }
+
+    // =========================================================================
+    // 4. SEAMLESS ON-DEMAND / AUTO THAI ENRICHMENT (GEMINI API)
+    // =========================================================================
+    async function fetchWithBackoff(url, options, retries = 3) {
+      let delay = 1000;
+      for (let i = 0; i <= retries; i++) {
+        try {
+          const res = await fetch(url, options);
+          if (res.ok) return res;
+          if (res.status !== 429 && res.status < 500) throw new Error(`HTTP ${res.status}`);
+        } catch (err) {
+          if (i === retries) throw err;
+        }
+        await new Promise(r => setTimeout(r, delay));
+        delay *= 2;
+      }
+    }
+
+    async function enrichVisibleMissingWords(wordObjects) {
+      const candidates = (wordObjects || []).filter(w =>
+        w && !w.thai && !enrichingSet.has(w.wordLower)
+      );
+      if (candidates.length === 0) return;
+
+      const batch = candidates.slice(0, 25);
+      batch.forEach(w => enrichingSet.add(w.wordLower));
+
+      try {
+        const wordPromptList = batch
+          .map(w => `${w.word} (CEFR ${w.level}${w.definition ? ', def: ' + w.definition : ''})`)
+          .join('\n');
+
+        const prompt = `Translate and enrich the following English vocabulary words into Thai for Thai learners. For every word, return:
+- word: exact English word
+- thai: concise, natural Thai meaning
+- ipa: IPA phonetic transcription (e.g. /ˈæp.əl/)
+- pos: part of speech (noun, verb, adjective, adverb, etc.)
+- definition: clear English definition
+- exampleEn: natural English example sentence
+- exampleTh: accurate Thai translation of exampleEn
+- synonyms: 2-3 comma-separated English synonyms
+
+Words:
+${wordPromptList}`;
+
+        const payload = {
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: 'ARRAY',
+              items: {
+                type: 'OBJECT',
+                properties: {
+                  word: { type: 'STRING' },
+                  thai: { type: 'STRING' },
+                  ipa: { type: 'STRING' },
+                  pos: { type: 'STRING' },
+                  definition: { type: 'STRING' },
+                  exampleEn: { type: 'STRING' },
+                  exampleTh: { type: 'STRING' },
+                  synonyms: { type: 'STRING' }
+                },
+                required: ['word', 'thai', 'ipa', 'pos', 'definition', 'exampleEn', 'exampleTh', 'synonyms']
+              }
+            }
+          }
+        };
+
+        const apiKey = '';
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+        const response = await fetchWithBackoff(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+        const jsonText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!jsonText) return;
+
+        const enrichedList = JSON.parse(jsonText);
+        const mapByLower = new Map();
+        for (const item of enrichedList) {
+          if (item && item.word && item.thai) {
+            mapByLower.set(item.word.toLowerCase().trim(), item);
+          }
+        }
+
+        let updatedAny = false;
+        for (const orig of batch) {
+          const match = mapByLower.get(orig.wordLower);
+          if (match && match.thai) {
+            orig.thai = match.thai.trim();
+            orig.ipa = match.ipa || orig.ipa;
+            orig.pos = match.pos || orig.pos;
+            orig.definition = match.definition || orig.definition;
+            orig.exampleEn = match.exampleEn || orig.exampleEn;
+            orig.exampleTh = match.exampleTh || orig.exampleTh;
+            orig.synonyms = match.synonyms || orig.synonyms;
+            await updateVocabRecord(orig);
+            updatedAny = true;
+          }
+        }
+
+        if (updatedAny) {
+          // Smoothly refresh active view in real time
+          if (currentMode === 'flashcards') renderFlashcard(false);
+          else if (currentMode === 'browser') renderBrowserTable();
+        }
+      } catch (e) {
+        // Silent fallback; user can still study English word & audio
+      } finally {
+        batch.forEach(w => enrichingSet.delete(w.wordLower));
+      }
+    }
+
+    // =========================================================================
+    // 5. FILTERING & NAVIGATION
+    // =========================================================================
+    function setLevelFilter(level) {
+      currentLevel = level;
+      document.querySelectorAll('.level-pill').forEach(btn => {
+        btn.className = 'level-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition';
+      });
+      const activeBtn = document.getElementById(`pill-${level}`);
+      if (activeBtn) {
+        activeBtn.className = 'level-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white shrink-0 transition';
+      }
+      onFilterChanged();
+    }
+
+    function resetFilters() {
+      currentLevel = 'ALL';
+      document.getElementById('statusFilter').value = 'ALL';
+      document.getElementById('searchInput').value = '';
+      setLevelFilter('ALL');
+    }
+
+    function applyFilters() {
+      const statusVal = document.getElementById('statusFilter').value;
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      filteredWords = allWords.filter(w => {
+        const matchLvl = currentLevel === 'ALL' || w.level === currentLevel;
+        const matchStatus = statusVal === 'ALL' || w.status === statusVal;
+        const matchQuery = !query ||
+          w.wordLower.includes(query) ||
+          (w.thai && w.thai.toLowerCase().includes(query)) ||
+          (w.definition && w.definition.toLowerCase().includes(query));
+        return matchLvl && matchStatus && matchQuery;
+      });
+    }
+
+    function onFilterChanged() {
+      applyFilters();
+      fcIndex = 0;
+      isCardFlipped = false;
+      browserPage = 1;
+      refreshCurrentView();
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      ['flashcards', 'quiz', 'browser'].forEach(m => {
+        document.getElementById(`view-${m}`).classList.add('hidden');
+        document.getElementById(`tab-${m}`).className = 'mode-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+      });
+      document.getElementById(`view-${mode}`).classList.remove('hidden');
+      document.getElementById(`tab-${mode}`).className = 'mode-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-indigo-600 shadow-sm transition';
+      refreshCurrentView();
+    }
+
+    function refreshCurrentView() {
+      applyFilters();
+      if (currentMode === 'flashcards') {
+        renderFlashcard(false);
+      } else if (currentMode === 'quiz') {
+        generateNextQuizQuestion();
+      } else if (currentMode === 'browser') {
+        renderBrowserTable();
+      }
+    }
+
+    // =========================================================================
+    // 6. MODE 1: FLASHCARDS + SM-2 SPACED REPETITION + WEB SPEECH API
+    // =========================================================================
+    function currentCard() {
+      return filteredWords[fcIndex] || null;
+    }
+
+    function renderFlashcard(resetFlip = true) {
+      if (resetFlip) {
+        isCardFlipped = false;
+      }
+      const cardInner = document.getElementById('fcCardInner');
+      if (isCardFlipped) cardInner.classList.add('is-flipped');
+      else cardInner.classList.remove('is-flipped');
+
+      const total = filteredWords.length;
+      document.getElementById('fcDeckCounter').textContent = total > 0
+        ? `การ์ดที่ ${fcIndex + 1} / ${total.toLocaleString()}`
+        : 'การ์ดที่ 0 / 0';
+
+      if (total === 0) {
+        document.getElementById('fcEmptyState').classList.remove('hidden');
+        document.getElementById('fcCardWrapper').classList.add('hidden');
+        document.getElementById('fcRatingBar').classList.add('hidden');
+        return;
+      }
+
+      document.getElementById('fcEmptyState').classList.add('hidden');
+      document.getElementById('fcCardWrapper').classList.remove('hidden');
+      document.getElementById('fcRatingBar').classList.remove('hidden');
+
+      const card = filteredWords[fcIndex];
+      const badgeClass = LEVEL_BADGE_STYLES[card.level] || LEVEL_BADGE_STYLES.B1;
+      const statusLabels = {
+        new: { text: 'คำใหม่', cls: 'bg-blue-50 text-blue-600' },
+        learning: { text: 'กำลังเรียน', cls: 'bg-amber-50 text-amber-600' },
+        mastered: { text: 'จำได้แล้ว', cls: 'bg-emerald-50 text-emerald-600' }
+      };
+      const st = statusLabels[card.status] || statusLabels.new;
+
+      // Front face
+      const frontLvl = document.getElementById('fcFrontLevel');
+      frontLvl.textContent = card.level;
+      frontLvl.className = `px-3 py-1 rounded-xl text-xs font-extrabold ${badgeClass}`;
+      document.getElementById('fcFrontPos').textContent = card.pos || 'word';
+
+      const frontSt = document.getElementById('fcFrontStatus');
+      frontSt.textContent = st.text;
+      frontSt.className = `px-2.5 py-1 rounded-xl text-xs font-semibold ${st.cls}`;
+
+      document.getElementById('fcFrontWord').textContent = card.word;
+      document.getElementById('fcFrontIpa').textContent = card.ipa || '';
+
+      // Back face
+      const backLvl = document.getElementById('fcBackLevel');
+      backLvl.textContent = card.level;
+      backLvl.className = `px-2.5 py-0.5 rounded-lg text-xs font-extrabold ${badgeClass}`;
+      document.getElementById('fcBackWord').textContent = card.word;
+      document.getElementById('fcBackPos').textContent = card.pos || 'word';
+
+      document.getElementById('fcBackThai').textContent = card.thai || 'กำลังโหลดคำแปล...';
+      document.getElementById('fcBackDef').textContent = card.definition || '-';
+
+      if (card.exampleEn) {
+        document.getElementById('fcBackExampleBox').classList.remove('hidden');
+        document.getElementById('fcBackExEn').textContent = card.exampleEn;
+        document.getElementById('fcBackExTh').textContent = card.exampleTh || '';
+      } else {
+        document.getElementById('fcBackExampleBox').classList.add('hidden');
+      }
+
+      const synContainer = document.getElementById('fcBackSynonyms');
+      if (card.synonyms) {
+        document.getElementById('fcBackSynonymsBox').classList.remove('hidden');
+        synContainer.innerHTML = card.synonyms
+          .split(',')
+          .map(s => s.trim())
+          .filter(Boolean)
+          .map(s => `<span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-medium">${s}</span>`)
+          .join('');
+      } else {
+        document.getElementById('fcBackSynonymsBox').classList.add('hidden');
+      }
+
+      // Silently enrich current card + next 6 cards in queue if missing Thai meaning
+      const lookahead = filteredWords.slice(fcIndex, fcIndex + 7);
+      enrichVisibleMissingWords(lookahead);
+    }
+
+    function flipCard() {
+      if (filteredWords.length === 0) return;
+      isCardFlipped = !isCardFlipped;
+      const cardInner = document.getElementById('fcCardInner');
+      if (isCardFlipped) cardInner.classList.add('is-flipped');
+      else cardInner.classList.remove('is-flipped');
+    }
+
+    function nextCard() {
+      if (filteredWords.length === 0) return;
+      fcIndex = (fcIndex + 1) % filteredWords.length;
+      renderFlashcard(true);
+    }
+
+    function prevCard() {
+      if (filteredWords.length === 0) return;
+      fcIndex = (fcIndex - 1 + filteredWords.length) % filteredWords.length;
+      renderFlashcard(true);
+    }
+
+    function shuffleDeck() {
+      if (filteredWords.length <= 1) return;
+      for (let i = filteredWords.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredWords[i], filteredWords[j]] = [filteredWords[j], filteredWords[i]];
+      }
+      fcIndex = 0;
+      renderFlashcard(true);
+      showToast('สุ่มลำดับการ์ดเรียบร้อยแล้ว');
+    }
+
+    async function rateCurrentCard(quality) {
+      const card = currentCard();
+      if (!card) return;
+
+      // SM-2 Spaced Repetition Update
+      let reps = card.reps || 0;
+      let interval = card.interval || 0;
+      let easeFactor = card.easeFactor || 2.5;
+
+      if (quality === 1) {
+        reps = 0;
+        interval = 1;
+        card.status = 'learning';
+      } else if (quality === 2) {
+        reps += 1;
+        interval = Math.max(1, Math.round((interval || 1) * 1.2));
+        easeFactor = Math.max(1.3, easeFactor - 0.15);
+        card.status = 'learning';
+      } else if (quality === 3) {
+        reps += 1;
+        interval = reps === 1 ? 1 : (reps === 2 ? 6 : Math.round(interval * easeFactor));
+        card.status = reps >= 2 ? 'mastered' : 'learning';
+      } else if (quality === 4) {
+        reps += 1;
+        interval = reps === 1 ? 4 : Math.round((interval || 4) * easeFactor * 1.3);
+        easeFactor += 0.15;
+        card.status = 'mastered';
+      }
+
+      card.reps = reps;
+      card.interval = interval;
+      card.easeFactor = easeFactor;
+      card.nextReview = Date.now() + interval * 24 * 60 * 60 * 1000;
+
+      await updateVocabRecord(card);
+      nextCard();
+    }
+
+    function speakWord(text, lang = 'en-US') {
+      if (!text || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang;
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // =========================================================================
+    // 7. MODE 2: MULTIPLE-CHOICE QUIZ
+    // =========================================================================
+    function setQuizDirection(dir) {
+      quizDirection = dir;
+      document.getElementById('quizDir-EN_TH').className = dir === 'EN_TH'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-600 shadow-sm transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 transition';
+      document.getElementById('quizDir-TH_EN').className = dir === 'TH_EN'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-600 shadow-sm transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 transition';
+      generateNextQuizQuestion();
+    }
+
+    async function generateNextQuizQuestion() {
+      quizAnswered = false;
+      document.getElementById('quizFeedbackBar').classList.add('hidden');
+
+      // Prefer words that already have Thai translations; trigger enrichment for untranslated pool
+      const untranslatedInScope = filteredWords.filter(w => !w.thai).slice(0, 15);
+      if (untranslatedInScope.length > 0) {
+        enrichVisibleMissingWords(untranslatedInScope);
+      }
+
+      let pool = filteredWords.filter(w => w.thai && w.thai.trim() !== '');
+      if (pool.length < 4) {
+        pool = allWords.filter(w => w.thai && w.thai.trim() !== '');
+      }
+      if (pool.length < 4) return;
+
+      const target = pool[Math.floor(Math.random() * pool.length)];
+      currentQuizItem = target;
+
+      const distractors = [];
+      const usedIds = new Set([target.id]);
+      let guard = 0;
+      while (distractors.length < 3 && guard < 200) {
+        guard++;
+        const cand = pool[Math.floor(Math.random() * pool.length)];
+        if (!usedIds.has(cand.id) && cand.thai !== target.thai) {
+          usedIds.add(cand.id);
+          distractors.push(cand);
+        }
+      }
+
+      const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+
+      const lvlBadge = document.getElementById('quizLevelBadge');
+      lvlBadge.textContent = target.level;
+      lvlBadge.className = `px-3 py-1 rounded-xl text-xs font-extrabold ${LEVEL_BADGE_STYLES[target.level] || LEVEL_BADGE_STYLES.B1}`;
+
+      if (quizDirection === 'EN_TH') {
+        document.getElementById('quizPromptText').textContent = target.word;
+        document.getElementById('quizPromptSub').textContent = `${target.ipa || ''} (${target.pos || 'word'})`;
+        document.getElementById('quizSpeakBtn').classList.remove('hidden');
+      } else {
+        document.getElementById('quizPromptText').textContent = target.thai;
+        document.getElementById('quizPromptSub').textContent = `(${target.pos || 'word'})`;
+        document.getElementById('quizSpeakBtn').classList.add('hidden');
+      }
+
+      const container = document.getElementById('quizChoicesContainer');
+      container.innerHTML = options.map((opt, idx) => {
+        const label = quizDirection === 'EN_TH' ? opt.thai : opt.word;
+        return `
+          <button
+            onclick="selectQuizChoice(${opt.id}, this)"
+            data-id="${opt.id}"
+            class="quiz-choice-btn p-4 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-left text-xs sm:text-sm font-bold text-slate-800 transition flex items-center gap-3"
+          >
+            <span class="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-xs font-extrabold text-slate-500 shrink-0">${idx + 1}</span>
+            <span class="break-words">${label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function speakQuizPrompt() {
+      if (currentQuizItem) speakWord(currentQuizItem.word, 'en-US');
+    }
+
+    function selectQuizChoice(selectedId, btnEl) {
+      if (quizAnswered || !currentQuizItem) return;
+      quizAnswered = true;
+      quizTotal++;
+
+      const isCorrect = selectedId === currentQuizItem.id;
+      if (isCorrect) {
+        quizScore++;
+        quizStreak++;
+      } else {
+        quizStreak = 0;
+      }
+
+      document.getElementById('quizScore').textContent = quizScore;
+      document.getElementById('quizTotal').textContent = quizTotal;
+      document.getElementById('quizStreak').textContent = quizStreak;
+
+      document.querySelectorAll('.quiz-choice-btn').forEach(btn => {
+        const id = Number(btn.getAttribute('data-id'));
+        if (id === currentQuizItem.id) {
+          btn.className = 'quiz-choice-btn p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-left text-xs sm:text-sm font-bold text-emerald-800 flex items-center gap-3';
+        } else if (id === selectedId && !isCorrect) {
+          btn.className = 'quiz-choice-btn p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 text-left text-xs sm:text-sm font-bold text-rose-800 flex items-center gap-3';
+        } else {
+          btn.classList.add('opacity-50');
+        }
+      });
+
+      const fbBar = document.getElementById('quizFeedbackBar');
+      const fbText = document.getElementById('quizFeedbackText');
+      fbBar.classList.remove('hidden');
+      fbText.textContent = isCorrect
+        ? 'ถูกต้อง! ยอดเยี่ยมมาก'
+        : `คำตอบที่ถูกต้องคือ: ${quizDirection === 'EN_TH' ? currentQuizItem.thai : currentQuizItem.word}`;
+      fbText.className = isCorrect ? 'text-xs sm:text-sm font-bold text-emerald-600' : 'text-xs sm:text-sm font-bold text-rose-600';
+
+      speakWord(currentQuizItem.word, 'en-US');
+    }
+
+    // =========================================================================
+    // 8. MODE 3: PAGINATED VOCABULARY BROWSER TABLE (25 WORDS PER PAGE)
+    // =========================================================================
+    function renderBrowserTable() {
+      const totalItems = filteredWords.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / BROWSER_PAGE_SIZE));
+      if (browserPage > totalPages) browserPage = totalPages;
+      if (browserPage < 1) browserPage = 1;
+
+      const start = (browserPage - 1) * BROWSER_PAGE_SIZE;
+      const pageSlice = filteredWords.slice(start, start + BROWSER_PAGE_SIZE);
+
+      // Automatically enrich any visible rows on the current page missing Thai translation
+      enrichVisibleMissingWords(pageSlice);
+
+      document.getElementById('browserSummaryText').textContent =
+        `แสดง ${totalItems === 0 ? 0 : start + 1}–${Math.min(start + BROWSER_PAGE_SIZE, totalItems)} จาก ${totalItems.toLocaleString()} คำ`;
+      document.getElementById('browserPageIndicator').textContent = `หน้า ${browserPage} / ${totalPages}`;
+      document.getElementById('btnPrevPage').disabled = browserPage <= 1;
+      document.getElementById('btnNextPage').disabled = browserPage >= totalPages;
+
+      const tbody = document.getElementById('browserTableBody');
+      if (pageSlice.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-slate-400 text-xs sm:text-sm">ไม่พบคำศัพท์ที่ตรงกับเงื่อนไข</td></tr>`;
+        return;
+      }
+
+      const statusBadgeMap = {
+        new: '<span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-blue-50 text-blue-600">คำใหม่</span>',
+        learning: '<span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-600">กำลังเรียน</span>',
+        mastered: '<span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-emerald-50 text-emerald-600">จำได้แล้ว</span>'
+      };
+
+      tbody.innerHTML = pageSlice.map(w => {
+        const lvlCls = LEVEL_BADGE_STYLES[w.level] || LEVEL_BADGE_STYLES.B1;
+        const thaiDisplay = w.thai
+          ? `<span class="font-semibold text-slate-800">${w.thai}</span>`
+          : `<span class="text-xs text-slate-400 italic">กำลังแปล...</span>`;
+
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-900">${w.word}</span>
+                <button onclick="speakWord('${w.word.replace(/'/g, "\\'")}', 'en-US')" class="text-slate-400 hover:text-indigo-600" title="ฟังเสียง">
+                  🔊
+                </button>
+              </div>
+              <div class="text-[11px] text-slate-400">${w.ipa || ''}</div>
+            </td>
+            <td class="py-3 px-4 text-xs italic text-slate-500">${w.pos || 'word'}</td>
+            <td class="py-3 px-4">
+              <span class="px-2 py-0.5 rounded-lg text-xs font-extrabold ${lvlCls}">${w.level}</span>
+            </td>
+            <td class="py-3 px-4">${thaiDisplay}</td>
+            <td class="py-3 px-4 hidden md:table-cell text-xs text-slate-500 max-w-xs truncate" title="${w.exampleEn || w.definition || ''}">
+              ${w.exampleEn || w.definition || '-'}
+            </td>
+            <td class="py-3 px-4">${statusBadgeMap[w.status] || statusBadgeMap.new}</td>
+            <td class="py-3 px-4 text-right">
+              <button onclick="removeWord(${w.id})" class="px-2 py-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 text-xs font-bold transition" title="ลบคำศัพท์">
+                ลบ
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function changeBrowserPage(delta) {
+      browserPage += delta;
+      renderBrowserTable();
+    }
+
+    async function removeWord(id) {
+      await deleteVocabById(id);
+      allWords = await getAllWords();
+      updateHeaderProgress();
+      refreshCurrentView();
+      showToast('ลบคำศัพท์ออกจากคลังแล้ว');
+    }
+
+    // =========================================================================
+    // 9. MODAL 1: AI BATCH VOCABULARY GENERATOR
+    // =========================================================================
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    async function generateWordsWithAI() {
+      const level = document.getElementById('aiGenLevel').value;
+      const topic = document.getElementById('aiGenTopic').value;
+      const count = Number(document.getElementById('aiGenCount').value);
+
+      const btn = document.getElementById('btnStartAiGen');
+      const statusBox = document.getElementById('aiGenStatusBox');
+      btn.disabled = true;
+      btn.classList.add('opacity-50');
+      statusBox.classList.remove('hidden');
+
+      try {
+        const existingSample = allWords
+          .filter(w => w.level === level)
+          .slice(-40)
+          .map(w => w.word)
+          .join(', ');
+
+        const prompt = `Generate ${count} distinct, authentic English vocabulary words at CEFR level ${level} under the topic "${topic}" for Thai learners.
+Avoid repeating these existing words: [${existingSample}].
+For each word provide:
+- word: English headword
+- ipa: IPA transcription
+- pos: part of speech
+- thai: accurate Thai meaning
+- definition: clear English definition
+- exampleEn: natural English example sentence
+- exampleTh: Thai translation of the example sentence
+- synonyms: 2-3 comma-separated English synonyms`;
+
+        const payload = {
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: 'ARRAY',
+              items: {
+                type: 'OBJECT',
+                properties: {
+                  word: { type: 'STRING' },
+                  ipa: { type: 'STRING' },
+                  pos: { type: 'STRING' },
+                  thai: { type: 'STRING' },
+                  definition: { type: 'STRING' },
+                  exampleEn: { type: 'STRING' },
+                  exampleTh: { type: 'STRING' },
+                  synonyms: { type: 'STRING' }
+                },
+                required: ['word', 'ipa', 'pos', 'thai', 'definition', 'exampleEn', 'exampleTh', 'synonyms']
+              }
+            }
+          }
+        };
+
+        const apiKey = '';
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+        const response = await fetchWithBackoff(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+        const jsonText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!jsonText) throw new Error('Empty response');
+
+        const generated = JSON.parse(jsonText).map(item => ({
+          ...item,
+          level,
+          status: 'new'
+        }));
+
+        const added = await bulkInsertVocab(generated);
+        allWords = await getAllWords();
+        updateHeaderProgress();
+        refreshCurrentView();
+
+        closeModal('aiModal');
+        showToast(`สร้างและเพิ่มคำศัพท์ระดับ ${level} สำเร็จ +${added} คำ!`);
+      } catch (err) {
+        showToast('เกิดข้อผิดพลาดในการสร้างคำศัพท์ กรุณาลองใหม่อีกครั้ง');
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-50');
+        statusBox.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 10. MODAL 2: IMPORT / EXPORT (JSON & CSV)
+    // =========================================================================
+    function exportDatabase(format) {
+      if (format === 'json') {
+        const blob = new Blob([JSON.stringify(allWords, null, 2)], { type: 'application/json' });
+        triggerDownload(blob, 'cefr_10k_vocabulary.json');
+      } else {
+        const headers = ['word', 'ipa', 'pos', 'level', 'thai', 'definition', 'exampleEn', 'exampleTh', 'synonyms', 'status'];
+        const rows = allWords.map(w =>
+          headers.map(h => `"${String(w[h] || '').replace(/"/g, '""')}"`).join(',')
+        );
+        const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        triggerDownload(blob, 'cefr_10k_vocabulary.csv');
+      }
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function parseCsvRecords(csvText) {
+      const lines = csvText.split(/\r?\n/).filter(l => l.trim() !== '');
+      if (lines.length === 0) return [];
+
+      const splitCsvLine = (line) => {
+        const res = [];
+        let cur = '';
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQuotes && line[i + 1] === '"') {
+              cur += '"';
+              i++;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (ch === ',' && !inQuotes) {
+            res.push(cur.trim());
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        res.push(cur.trim());
+        return res;
+      };
+
+      const firstCols = splitCsvLine(lines[0]).map(c => c.toLowerCase());
+      const hasHeader = firstCols.includes('word') || firstCols.includes('level') || firstCols.includes('thai');
+      const headers = hasHeader ? firstCols : ['word', 'level', 'pos', 'thai', 'definition', 'exampleEn', 'exampleTh'];
+      const startIdx = hasHeader ? 1 : 0;
+
+      const records = [];
+      for (let i = startIdx; i < lines.length; i++) {
+        const cols = splitCsvLine(lines[i]);
+        if (!cols[0]) continue;
+        const obj = {};
+        headers.forEach((h, idx) => {
+          obj[h] = cols[idx] || '';
+        });
+        records.push(obj);
+      }
+      return records;
+    }
+
+    async function processImportedText(rawText) {
+      const trimmed = rawText.trim();
+      if (!trimmed) return;
+      let items = [];
+      if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
+        const parsed = JSON.parse(trimmed);
+        items = Array.isArray(parsed) ? parsed : (parsed.words || parsed.data || []);
+      } else {
+        items = parseCsvRecords(trimmed);
+      }
+
+      const added = await bulkInsertVocab(items);
+      allWords = await getAllWords();
+      updateHeaderProgress();
+      refreshCurrentView();
+      closeModal('ioModal');
+      showToast(`นำเข้าคำศัพท์ใหม่สำเร็จ +${added.toLocaleString()} คำ!`);
+    }
+
+    function handleFileImport(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          await processImportedText(e.target.result);
+        } catch (err) {
+          showToast('รูปแบบไฟล์ไม่ถูกต้อง กรุณาตรวจสอบไฟล์ JSON หรือ CSV');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    async function handleTextImport() {
+      const text = document.getElementById('ioPasteArea').value;
+      try {
+        await processImportedText(text);
+        document.getElementById('ioPasteArea').value = '';
+      } catch (err) {
+        showToast('รูปแบบข้อมูลไม่ถูกต้อง กรุณาตรวจสอบข้อความ JSON หรือ CSV');
+      }
+    }
+
+    async function resetLearningProgress() {
+      for (const w of allWords) {
+        w.status = 'new';
+        w.interval = 0;
+        w.easeFactor = 2.5;
+        w.reps = 0;
+        w.nextReview = Date.now();
+        await updateVocabRecord(w);
+      }
+      refreshCurrentView();
+      closeModal('ioModal');
+      showToast('รีเซ็ตสถานะการจำทั้งหมดเรียบร้อยแล้ว');
+    }
+
+    // =========================================================================
+    // 11. KEYBOARD SHORTCUTS & TOAST HELPER
+    // =========================================================================
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+
+      if (currentMode === 'flashcards') {
+        if (e.code === 'Space') {
+          e.preventDefault();
+          flipCard();
+        } else if (e.key === '1') rateCurrentCard(1);
+        else if (e.key === '2') rateCurrentCard(2);
+        else if (e.key === '3') rateCurrentCard(3);
+        else if (e.key === '4') rateCurrentCard(4);
+        else if (e.key.toLowerCase() === 'a') speakWord(currentCard()?.word, 'en-US');
+        else if (e.key === 'ArrowRight') nextCard();
+        else if (e.key === 'ArrowLeft') prevCard();
+      } else if (currentMode === 'quiz') {
+        if (['1', '2', '3', '4'].includes(e.key)) {
+          const btns = document.querySelectorAll('.quiz-choice-btn');
+          const idx = Number(e.key) - 1;
+          if (btns[idx]) btns[idx].click();
+        } else if (e.key === 'Enter' && quizAnswered) {
+          generateNextQuizQuestion();
+        }
+      }
+    });
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    // =========================================================================
+    // 12. APPLICATION BOOTSTRAP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        await openDatabase();
+        allWords = await getAllWords();
+
+        // Seed 180 complete bilingual starter words immediately if DB is empty
+        if (allWords.length === 0) {
+          const starterRecords = STARTER_VOCAB.map(r => ({
+            word: r[0],
+            ipa: r[1],
+            pos: r[2],
+            level: r[3],
+            thai: r[4],
+            definition: r[5],
+            exampleEn: r[6],
+            exampleTh: r[7],
+            synonyms: r[8],
+            status: 'new'
+          }));
+          await bulkInsertVocab(starterRecords);
+          allWords = await getAllWords();
+        }
+
+        updateHeaderProgress();
+        refreshCurrentView();
+
+        // Silently populate up to 10,000 CEFR words from Hugging Face & VocabularyBuilding.org
+        runSilentBackgroundPopulation();
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    });
+  </script>
+</body>
+</html>
